@@ -129,12 +129,6 @@
     </image:image>
   </url>
   <url>
-    <loc>https://rideluxe.mx/blog</loc>
-    <lastmod>2026-09-30</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
     <loc>https://rideluxe.mx/cancun-airport-taxi-uber-shuttle</loc>
     <lastmod>2026-10-01</lastmod>
     <changefreq>monthly</changefreq>
@@ -249,5 +243,117 @@
     <lastmod>2026-11-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://rideluxe.mx/blog</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://rideluxe.mx/es/blog</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://rideluxe.mx/blog/cancun-airport-to-tulum-how-to-get-there</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://rideluxe.mx/images/tulum-suburban.jpg</image:loc>
+      <image:title>Black Chevrolet Suburban ready for a private transfer in Tulum</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://rideluxe.mx/blog/cancun-airport-arrival-guide</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://rideluxe.mx/images/chauffeur-vclass.jpg</image:loc>
+      <image:title>Ride Luxe chauffeur opening the door of a Mercedes V-Class</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://rideluxe.mx/blog/tulum-airport-vs-cancun-airport</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://rideluxe.mx/images/hero.jpg</image:loc>
+      <image:title>Traveler stepping out of a Ride Luxe Mercedes V-Class</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://rideluxe.mx/es/blog/aeropuerto-cancun-a-tulum-y-playa-del-carmen</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://rideluxe.mx/images/private-hiace.jpg</image:loc>
+      <image:title>Chofer de Ride Luxe junto a una camioneta Toyota Hiace</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://rideluxe.mx/blog/los-cabos-airport-arrival-guide</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://rideluxe.mx/images/arrival-cta.jpg</image:loc>
+      <image:title>Travelers arriving at their destination with Ride Luxe</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://rideluxe.mx/blog/cabo-san-lucas-vs-san-jose-del-cabo</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://rideluxe.mx/images/luxury-vclass.jpg</image:loc>
+      <image:title>Passengers relaxing inside a Mercedes V-Class</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://rideluxe.mx/es/blog/aeropuerto-monterrey-a-san-pedro</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://rideluxe.mx/images/monterrey-city.jpg</image:loc>
+      <image:title>Vista aérea de Monterrey</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://rideluxe.mx/blog/ibiza-airport-to-san-antonio-playa-den-bossa</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://rideluxe.mx/images/chauffeur.jpg</image:loc>
+      <image:title>Ride Luxe chauffeur at the wheel</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://rideluxe.mx/blog/ibiza-clubs-how-to-get-there</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://rideluxe.mx/images/premium-sprinter.jpg</image:loc>
+      <image:title>Interior of a Mercedes Sprinter at night</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://rideluxe.mx/blog/uber-cancun-tulum-los-cabos</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://rideluxe.mx/images/ondemand-experience.jpg</image:loc>
+      <image:title>Friends riding in a private chauffeured van</image:title>
+    </image:image>
   </url>
 </urlset>

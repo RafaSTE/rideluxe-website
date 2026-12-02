@@ -99,7 +99,7 @@ def process(f):
         return
     block = m.group(0)
     lang = 'es' if re.search(r'<html[^>]*lang="es"', t) else 'en'
-    lang_link = re.search(r'<a href="[^"]*" hreflang="[^"]+" lang="[^"]+">[A-Z]{2}</a>', block)
+    lang_link = re.search(r'<a href="[^"]*"(?: hreflang="[^"]+")? lang="[^"]+">[A-Z]{2}</a>', block)
     cta = re.search(r'<a href="[^"]*" class="nav-cta">[^<]*</a>', block)
     assert cta, f
     new = build_links(lang, page_path(f), lang_link.group(0) if lang_link else None, cta.group(0))

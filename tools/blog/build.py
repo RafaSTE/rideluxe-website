@@ -34,7 +34,7 @@ DEST = {
             'route': {'en': '/monterrey-airport-transfers', 'es': '/es/transporte-aeropuerto-monterrey'}},
     'ibz': {'en': 'Ibiza', 'es': 'Ibiza',
             'route': {'en': '/ibiza-airport-transfers', 'es': '/es/traslados-aeropuerto-ibiza'}},
-    'all': {'en': 'All destinations', 'es': 'Todos los destinos',
+    'all': {'en': 'Mexico', 'es': 'México',
             'route': {'en': '/rates', 'es': '/es'}},
 }
 DEST_ORDER = ['cun', 'tqo', 'sjd', 'mty', 'ibz', 'all']
@@ -82,8 +82,8 @@ T = {
         sources_note='Facts checked against these sources in', more='More guides', all='All',
         book_k='Private transfer', book_btn='See your price', book_more='Route details',
         book_p='Fixed price for the whole vehicle, your driver tracking your flight, 60 minutes of free waiting and a live tracking link with the driver’s photo and plate.',
-        ibz_k='Ibiza private transfers', ibz_btn='Get a quote on WhatsApp', ibz_more='Ibiza transfers',
-        ibz_p='Tell us your flight, where you are staying and how many you are. We reply on WhatsApp with a fixed price in euros before you travel.',
+        ibz_k='Ibiza private transfers', ibz_chat='Chat on WhatsApp', ibz_btn='Get a quote on WhatsApp', ibz_more='Ibiza transfers',
+        ibz_p='Tell us your dates, flight or plan for the night, where you are staying and how many you are. We reply on WhatsApp with a fixed price in euros before you travel.',
         final_e='Ready when you land', final_p='Confirmation in minutes. Book online, on WhatsApp or in the app.',
         final_ibz_p='Send your flight and hotel on WhatsApp and get a fixed quote before you travel.',
         author_p='Rafael Linares writes for Ride Luxe and Serendipity Travel Experiences. Our team drives these airports and roads every day, and every guide is checked against official sources before it goes live.',
@@ -101,8 +101,8 @@ T = {
         sources_note='Datos verificados con estas fuentes en', more='Más guías', all='Todos',
         book_k='Traslado privado', book_btn='Ver tu precio', book_more='Ver la ruta',
         book_p='Precio fijo por todo el vehículo, tu chofer sigue tu vuelo, 60 minutos de espera gratis y un enlace de seguimiento con la foto del chofer y las placas.',
-        ibz_k='Traslados privados en Ibiza', ibz_btn='Pide presupuesto por WhatsApp', ibz_more='Traslados en Ibiza',
-        ibz_p='Dinos tu vuelo, dónde te alojas y cuántos sois. Te respondemos por WhatsApp con un precio cerrado en euros antes de viajar.',
+        ibz_k='Traslados privados en Ibiza', ibz_chat='Escríbenos por WhatsApp', ibz_btn='Pide presupuesto por WhatsApp', ibz_more='Traslados en Ibiza',
+        ibz_p='Dinos tus fechas, tu vuelo o tu plan para la noche, dónde te alojas y cuántos sois. Te respondemos por WhatsApp con un precio cerrado en euros antes de viajar.',
         final_e='Listos cuando aterrices', final_p='Confirmación en minutos. Reserva en línea, por WhatsApp o en la app.',
         final_ibz_p='Mándanos tu vuelo y tu hotel por WhatsApp y recibe un precio cerrado antes de viajar.',
         author_p='Rafael Linares escribe para Ride Luxe y Serendipity Travel Experiences. Nuestro equipo recorre estos aeropuertos y carreteras todos los días, y cada guía se revisa con fuentes oficiales antes de publicarse.',
@@ -126,7 +126,10 @@ BLOG_CSS = '''<style id="blog-css">
 .post-hero .sub{max-width:720px}
 .byline{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:22px;font-size:14.5px;color:rgba(255,255,255,.88)}
 .byline b{font-weight:500;color:#fff}
-.post .wrap{max-width:800px}
+.post .wrap{max-width:900px}
+.post .factbox{background:transparent;border:0;gap:0;grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.post .factbox:has(>div:nth-child(4)){grid-template-columns:repeat(2,1fr)}
+.post .factbox div{border:1px solid var(--line);margin:0 -1px -1px 0}
 .answer{border:1px solid var(--line-strong);background:rgba(159,225,203,.07);padding:24px 28px;margin:0 0 46px}
 .answer .k,.bookbox .k,.srcs summary,.author .k{display:block;font-size:13px;letter-spacing:1.3px;text-transform:uppercase;color:var(--mint);font-weight:500;margin-bottom:10px}
 .prose .answer p{margin:0;color:#fff!important}
@@ -336,8 +339,8 @@ def bookbox(p):
     if p['dest'] == 'ibz':
         route = DEST['ibz']['route'][lang]
         return ('<div class="bookbox"><div><span class="k">%s</span><p class="bb-h">%s</p><p>%s</p></div>'
-                '<div class="bb-btns"><a class="btn btn-solid" href="%s#book">%s</a><a class="btn btn-ghost" href="%s" target="_blank" rel="noopener">WhatsApp</a></div></div>') % (
-            t['ibz_k'], esc(cta.get('label') or t['ibz_k']), t['ibz_p'], route, t['ibz_btn'], WA)
+                '<div class="bb-btns"><a class="btn btn-solid" href="%s#book">%s</a><a class="btn btn-ghost" href="%s" target="_blank" rel="noopener">%s</a></div></div>') % (
+            t['ibz_k'], esc(cta.get('label') or t['ibz_k']), t['ibz_p'], route, t['ibz_btn'], WA, t['ibz_chat'])
     route = (cta.get('route') or DEST[p['dest']]['route'][lang]).split('#')[0]
     return ('<div class="bookbox"><div><span class="k">Ride Luxe · %s</span><p class="bb-h">%s</p><p>%s</p></div>'
             '<div class="bb-btns"><a class="btn btn-solid" href="%s">%s</a><a class="btn btn-ghost" href="%s">%s</a></div></div>') % (
