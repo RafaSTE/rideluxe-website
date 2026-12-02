@@ -60,20 +60,55 @@ IMG = {
                                 'es': 'Amigos viajando en una camioneta privada con chofer'},
     'suburban-interior.jpg': {'en': 'Leather seats inside a Chevrolet Suburban',
                               'es': 'Asientos de piel dentro de una Chevrolet Suburban'},
+    'suburban-third-row.jpg': {'en': 'Third row seats inside a Chevrolet Suburban',
+                               'es': 'Tercera fila de asientos de una Chevrolet Suburban'},
+    'economy-avanza.jpg': {'en': 'Toyota Avanza used for Economy transfers',
+                           'es': 'Toyota Avanza para traslados Economy'},
+    'monterrey-sunset.jpg': {'en': 'Sunset over the mountains of Monterrey',
+                             'es': 'Atardecer sobre las montañas de Monterrey'},
+    'riviera-jungle-road.jpg': {'en': 'Private van on a jungle road in the Riviera Maya',
+                                'es': 'Camioneta privada en un camino de selva de la Riviera Maya'},
+    'chauffeur-driving.jpg': {'en': 'Chauffeur driving a private transfer',
+                              'es': 'Chofer manejando un traslado privado'},
+    'caribbean-hammock.jpg': {'en': 'Hammock over the turquoise Caribbean Sea',
+                              'es': 'Hamaca sobre el mar Caribe turquesa'},
+    'sea-sunset.jpg': {'en': 'Waves at sunset on the Pacific coast',
+                       'es': 'Olas al atardecer en la costa del Pacífico'},
+    'cenote-light.jpg': {'en': 'Sunlight falling into a cenote near Tulum',
+                         'es': 'Rayo de sol dentro de un cenote cerca de Tulum'},
+    'yacht-caribbean.jpg': {'en': 'Boat crossing deep blue water',
+                            'es': 'Barco cruzando el mar azul'},
+}
+# Photo credits for images that are not Ride Luxe's own (free licenses, credit given anyway)
+CREDIT = {
+    'caribbean-hammock.jpg': 'Photo: emiliano-lg / Pexels',
+    'sea-sunset.jpg': 'Photo: dantemunozphoto / Pexels',
+    'cenote-light.jpg': 'Photo: Jared Rice / Unsplash',
+    'yacht-caribbean.jpg': 'Photo: Alina Kacharho / Unsplash',
 }
 HERO = {
-    'cancun-airport-to-tulum-how-to-get-there': 'tulum-suburban.jpg',
+    'cancun-airport-to-tulum-how-to-get-there': 'riviera-jungle-road.jpg',
     'cancun-airport-arrival-guide': 'chauffeur-vclass.jpg',
-    'tulum-airport-vs-cancun-airport': 'hero.jpg',
+    'tulum-airport-vs-cancun-airport': 'tulum-suburban.jpg',
     'aeropuerto-cancun-a-tulum-y-playa-del-carmen': 'private-hiace.jpg',
     'los-cabos-airport-arrival-guide': 'arrival-cta.jpg',
-    'cabo-san-lucas-vs-san-jose-del-cabo': 'luxury-vclass.jpg',
+    'cabo-san-lucas-vs-san-jose-del-cabo': 'sea-sunset.jpg',
     'aeropuerto-monterrey-a-san-pedro': 'monterrey-city.jpg',
     'ibiza-airport-to-san-antonio-playa-den-bossa': 'chauffeur.jpg',
     'ibiza-clubs-how-to-get-there': 'premium-sprinter.jpg',
     'uber-cancun-tulum-los-cabos': 'ondemand-experience.jpg',
+    'tulum-airport-guide': 'chauffeur-driving.jpg',
+    'aeropuerto-tulum-taxi-precio': 'economy-avanza.jpg',
+    'cancun-to-playa-del-carmen': 'luxury-vclass.jpg',
+    'cancun-vs-playa-del-carmen-vs-tulum': 'caribbean-hammock.jpg',
+    'how-early-to-leave-for-cancun-airport': 'suburban-interior.jpg',
+    'getting-around-tulum': 'cenote-light.jpg',
+    'cabo-airport-sjd-vs-csl': 'suburban-third-row.jpg',
+    'uber-aeropuerto-monterrey': 'monterrey-sunset.jpg',
+    'monterrey-business-trip-guide': 'hero.jpg',
+    'ibiza-a-formentera': 'yacht-caribbean.jpg',
 }
-INDEX_IMG = 'suburban-interior.jpg'
+INDEX_IMG = 'riviera-jungle-road.jpg'
 
 T = {
     'en': dict(
@@ -120,6 +155,7 @@ MONTHS = {'en': ['January', 'February', 'March', 'April', 'May', 'June', 'July',
 
 BLOG_CSS = '''<style id="blog-css">
 .post-hero{min-height:56vh}
+.post-hero .credit{position:absolute;right:16px;bottom:10px;z-index:6;font-size:11.5px;letter-spacing:.3px;color:rgba(255,255,255,.7)}
 .post-hero .hero-grid{grid-template-columns:minmax(0,1fr)!important}
 .post-hero .hero-content{max-width:940px}
 .post-hero h1.serif{font-size:clamp(34px,5vw,66px);line-height:1.06;text-transform:none}
@@ -394,7 +430,7 @@ def build_post(p, posts, chromes):
   <div class="hero-bg"><img fetchpriority="high" src="/images/%s" alt="%s"></div>
   <div class="hero-veil"></div>
   <div class="hero-veil2"></div>
-  %s
+  %s%s
   <div class="hero-grid">
     <div class="hero-content">
       <span class="eyebrow">%s &middot; %s &middot; %d %s</span>
@@ -417,7 +453,7 @@ def build_post(p, posts, chromes):
 
 %s
 
-%s''' % (img, esc(IMG[img][lang]), crumbs, esc(dest[lang]), esc(p['category']), read_min(p), t['minread'],
+%s''' % (img, esc(IMG[img][lang]), crumbs, ('<span class="credit">%s</span>' % esc(CREDIT[img] if lang == 'en' else CREDIT[img].replace('Photo:', 'Foto:'))) if img in CREDIT else '', esc(dest[lang]), esc(p['category']), read_min(p), t['minread'],
          esc(p['h1']), esc(p['dek']), t['by'], AUTHOR, t['updated'], p['updated'], upd,
          t['answer'], esc(p['answer']), body, t['faq'], faq_html,
          t['by'], AUTHOR, t['author_p'], TA, t['ta'],

@@ -262,8 +262,8 @@
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image>
-      <image:loc>https://rideluxe.mx/images/tulum-suburban.jpg</image:loc>
-      <image:title>Black Chevrolet Suburban ready for a private transfer in Tulum</image:title>
+      <image:loc>https://rideluxe.mx/images/riviera-jungle-road.jpg</image:loc>
+      <image:title>Private van on a jungle road in the Riviera Maya</image:title>
     </image:image>
   </url>
   <url>
@@ -282,8 +282,8 @@
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image>
-      <image:loc>https://rideluxe.mx/images/hero.jpg</image:loc>
-      <image:title>Traveler stepping out of a Ride Luxe Mercedes V-Class</image:title>
+      <image:loc>https://rideluxe.mx/images/tulum-suburban.jpg</image:loc>
+      <image:title>Black Chevrolet Suburban ready for a private transfer in Tulum</image:title>
     </image:image>
   </url>
   <url>
@@ -312,8 +312,8 @@
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image>
-      <image:loc>https://rideluxe.mx/images/luxury-vclass.jpg</image:loc>
-      <image:title>Passengers relaxing inside a Mercedes V-Class</image:title>
+      <image:loc>https://rideluxe.mx/images/sea-sunset.jpg</image:loc>
+      <image:title>Waves at sunset on the Pacific coast</image:title>
     </image:image>
   </url>
   <url>
@@ -354,6 +354,106 @@
     <image:image>
       <image:loc>https://rideluxe.mx/images/ondemand-experience.jpg</image:loc>
       <image:title>Friends riding in a private chauffeured van</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://rideluxe.mx/blog/tulum-airport-guide</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://rideluxe.mx/images/chauffeur-driving.jpg</image:loc>
+      <image:title>Chauffeur driving a private transfer</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://rideluxe.mx/es/blog/aeropuerto-tulum-taxi-precio</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://rideluxe.mx/images/economy-avanza.jpg</image:loc>
+      <image:title>Toyota Avanza para traslados Economy</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://rideluxe.mx/blog/cancun-to-playa-del-carmen</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://rideluxe.mx/images/luxury-vclass.jpg</image:loc>
+      <image:title>Passengers relaxing inside a Mercedes V-Class</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://rideluxe.mx/blog/cancun-vs-playa-del-carmen-vs-tulum</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://rideluxe.mx/images/caribbean-hammock.jpg</image:loc>
+      <image:title>Hammock over the turquoise Caribbean Sea</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://rideluxe.mx/blog/how-early-to-leave-for-cancun-airport</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://rideluxe.mx/images/suburban-interior.jpg</image:loc>
+      <image:title>Leather seats inside a Chevrolet Suburban</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://rideluxe.mx/blog/getting-around-tulum</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://rideluxe.mx/images/cenote-light.jpg</image:loc>
+      <image:title>Sunlight falling into a cenote near Tulum</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://rideluxe.mx/blog/cabo-airport-sjd-vs-csl</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://rideluxe.mx/images/suburban-third-row.jpg</image:loc>
+      <image:title>Third row seats inside a Chevrolet Suburban</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://rideluxe.mx/es/blog/uber-aeropuerto-monterrey</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://rideluxe.mx/images/monterrey-sunset.jpg</image:loc>
+      <image:title>Atardecer sobre las montañas de Monterrey</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://rideluxe.mx/blog/monterrey-business-trip-guide</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://rideluxe.mx/images/hero.jpg</image:loc>
+      <image:title>Traveler stepping out of a Ride Luxe Mercedes V-Class</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://rideluxe.mx/es/blog/ibiza-a-formentera</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://rideluxe.mx/images/yacht-caribbean.jpg</image:loc>
+      <image:title>Barco cruzando el mar azul</image:title>
     </image:image>
   </url>
 </urlset>
