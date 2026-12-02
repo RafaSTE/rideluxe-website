@@ -54,3 +54,13 @@ Each article is one JSON file in `_blog/posts/<slug>.json`. The site generator (
 - Length: 1,200 to 1,800 words in `body`.
 - Spanish articles: Mexican Spanish ("chofer", "camioneta", "boleto"), except Ibiza content which uses Spain Spanish ("chófer", "coche"). Prices in MXN for Mexican buses and taxis, USD for Ride Luxe Mexico (as on the site), EUR in Ibiza.
 - Follow the approved H2 list from the brief. You may add an H3 under any H2 or one extra H2 if the reader clearly needs it. Always end with a short "FAQ" handled by the `faq` field, not in `body` (so do not write an FAQ H2 in body).
+
+## Lessons from Phase 1 (follow these too)
+
+- The page already shows a "Quick answer" / "Respuesta rápida" box from the `answer` field. Do not start the body with an H2 called "Quick answer", "The short answer" or "Respuesta rápida": open with a comparison or a real section instead.
+- `h1` is the approved title from the brief. If it lacks the exact main keyword, put the keyword in `title`, `meta`, the first 100 words and one H2.
+- `cta.label` is written in the article's language (the briefs' CTA notes are in Spanish for the owner).
+- `dest` "all" is for articles that cover several Mexican destinations.
+- Link to the other published guides when they help the reader (list below). Use root-relative URLs. Read the related guide first so you never contradict it; if you find a contradiction with a guide or a site page, keep the site page's Ride Luxe facts and report it.
+- Published guides: /blog/cancun-airport-to-tulum-how-to-get-there, /blog/cancun-airport-arrival-guide, /blog/tulum-airport-vs-cancun-airport, /es/blog/aeropuerto-cancun-a-tulum-y-playa-del-carmen, /blog/los-cabos-airport-arrival-guide, /blog/cabo-san-lucas-vs-san-jose-del-cabo, /es/blog/aeropuerto-monterrey-a-san-pedro, /blog/ibiza-airport-to-san-antonio-playa-den-bossa, /blog/ibiza-clubs-how-to-get-there, /blog/uber-cancun-tulum-los-cabos (JSON sources in `_blog/posts/`).
+- Web search is shared and limited: plan your searches (about 12 to 15 per article), prefer official sources, and do not try to open sites that refuse automated fetches more than once.
