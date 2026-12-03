@@ -56,7 +56,8 @@ def main():
             x = TXT[lang]
             items = [posts[s] for s in slugs if s in posts]
             items = [p for p in items if p['lang'] == lang] + [p for p in items if p['lang'] != lang]
-            t = re.sub(r'\n?<section class="guides" id="guides">.*?</section>\n?', '\n', t, flags=re.S)
+            t = re.sub(r'\n*<section class="guides" id="guides">.*?</section>\n*', '\n\n', t, flags=re.S)
+            t = re.sub(r'\n{2,}<footer>', '\n\n<footer>', t, count=1)
             t = re.sub(r'\n?<style id="guides-css">.*?</style>', '', t, flags=re.S)
             if items:
                 lis = ''.join('<li><a href="%s"%s><span>%s</span>%s%s</a></li>' % (
@@ -65,7 +66,7 @@ def main():
                     html.escape(p['category']), html.escape(p['h1']), '' if p['lang'] == lang else x['other']) for p in items)
                 sec = ('<section class="guides" id="guides"><div class="wrap"><span class="g-eyebrow">%s</span><h2>%s</h2>'
                        '<ul>%s</ul><a class="g-all" href="%s">%s &rarr;</a></div></section>\n') % (x['eyebrow'], x['h2'], lis, x['blog'], x['all'])
-                t = t.replace('\n<footer>', '\n' + sec + '\n<footer>', 1)
+                t = t.replace('\n\n<footer>', '\n\n' + sec + '\n<footer>', 1)
                 t = t.replace('</head>', CSS + '\n</head>', 1)
             open(path, 'w', encoding='utf8').write(t)
             print(page, len(items))
