@@ -1,5 +1,5 @@
 # Ride Luxe Mexico — rideluxe.mx
-# Federally licensed luxury private transfers in Cancun, Tulum, Playa del Carmen and Los Cabos
+# Private airport transfers in Cancun, Tulum, Playa del Carmen, Los Cabos, Monterrey and Ibiza
 
 User-agent: *
 Allow: /
