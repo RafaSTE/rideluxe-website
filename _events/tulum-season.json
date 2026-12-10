@@ -1,0 +1,410 @@
+{
+ "updated": "2026-12-10",
+ "season": "Dec 2026 to Jan 2027",
+ "source": "https://bio.site/tulumpartyamigos",
+ "vip": {
+  "name": "Ashley",
+  "whatsapp": "14022123205",
+  "display": "+1 402 212 3205"
+ },
+ "groups": [
+  {
+   "label": "Tulum Party Chicas (girls)",
+   "url": "https://chat.whatsapp.com/LXlaGnOSs5MFfWTgZEIssN"
+  },
+  {
+   "label": "Tulum Party Chicos (guys)",
+   "url": "https://chat.whatsapp.com/JrtTw7nYhqTH93ybYJcqtS"
+  }
+ ],
+ "events": [
+  {
+   "date": "2026-12-11",
+   "name": "JØRD x Gypsy Disco",
+   "venue": "Gitano Jungle",
+   "type": "jungle",
+   "tickets": "https://tf.link/0jtgvmlc"
+  },
+  {
+   "date": "2026-12-11",
+   "name": "JANGUEO",
+   "venue": "Gitano Beach",
+   "type": "beach",
+   "tickets": "https://tf.link/oelcwzne"
+  },
+  {
+   "date": "2026-12-18",
+   "name": "Tom & Collins x 13th Anniversary",
+   "venue": "Gitano Jungle",
+   "type": "jungle",
+   "tickets": "https://tf.link/3jhz9l8m"
+  },
+  {
+   "date": "2026-12-19",
+   "name": "Full Moon Rising",
+   "venue": "Gitano Beach",
+   "type": "beach",
+   "tickets": "https://tf.link/sehehsnl"
+  },
+  {
+   "date": "2026-12-26",
+   "name": "Full Moon Party",
+   "venue": "Papaya Playa Project",
+   "type": "beach",
+   "tickets": "https://www.ticketfairy.com/event/papaya-playa-project-presents-the-full-moon-26dec2026"
+  },
+  {
+   "date": "2026-12-27",
+   "name": "Steve Lawler Presents Pendelum",
+   "venue": "Bagatelle Beach",
+   "type": "beach",
+   "tickets": "https://mandalatickets.com/es/tulum/disco/bagatelle?r=wKNBnNTi"
+  },
+  {
+   "date": "2026-12-27",
+   "name": "Ancestral Soul: Baron B2B Dorian Craft",
+   "venue": "Bonbonniere Nightclub",
+   "type": "club",
+   "tickets": "https://mandalatickets.com/en/tulum/events/bonbonniere/ancestral-soul-dec27"
+  },
+  {
+   "date": "2026-12-28",
+   "name": "Season Opener w/ Eduardo Castillo",
+   "venue": "Ahau Beach",
+   "type": "beach",
+   "tickets": "https://tf.link/xsx0gl9c"
+  },
+  {
+   "date": "2026-12-28",
+   "name": "Gardens of Babylon",
+   "venue": "KŌOKAY Beach",
+   "type": "beach",
+   "tickets": "https://xceed.me/en/tulum/event/gardens-of-babylon-the-return-to-tulum/253796/channel/ashley-cummins-1"
+  },
+  {
+   "date": "2026-12-29",
+   "name": "Juno",
+   "venue": "Bonbonniere Nightclub",
+   "type": "club",
+   "tickets": "https://mandalatickets.com/en/tulum/events/bonbonniere/juno-dec29"
+  },
+  {
+   "date": "2026-12-30",
+   "name": "Darco",
+   "venue": "Bonbonniere Nightclub",
+   "type": "club",
+   "tickets": "https://mandalatickets.com/en/tulum/events/bonbonniere/darco-dec30"
+  },
+  {
+   "date": "2026-12-31",
+   "name": "Expect the Impossible",
+   "venue": "Vesica Cenote",
+   "type": "cenote",
+   "tickets": "https://tf.link/2ix94mmi",
+   "nye": true
+  },
+  {
+   "date": "2026-12-31",
+   "name": "New Year's Eve at Gitano Jungle",
+   "venue": "Gitano Jungle",
+   "type": "jungle",
+   "tickets": "https://tf.link/7wavmr7l",
+   "nye": true
+  },
+  {
+   "date": "2026-12-31",
+   "name": "New Year's Eve at Papaya Playa Project",
+   "venue": "Papaya Playa Project",
+   "type": "beach",
+   "tickets": "https://www.ticketfairy.com/event/ppp-presents-nye-2026-2027-31dec2026",
+   "nye": true
+  },
+  {
+   "date": "2026-12-31",
+   "name": "Guy Gerber & Kimonos",
+   "venue": "Bagatelle Beach",
+   "type": "beach",
+   "tickets": "https://mandalatickets.com/es/tulum/disco/bagatelle?r=wKNBnNTi",
+   "nye": true
+  },
+  {
+   "date": "2026-12-31",
+   "name": "NOVA",
+   "venue": "Mia Beach",
+   "type": "beach",
+   "tickets": "https://tf.link/eulqmjk4",
+   "nye": true
+  },
+  {
+   "date": "2026-12-31",
+   "name": "Cuevas & Xandro",
+   "venue": "Bonbonniere Nightclub",
+   "type": "club",
+   "tickets": "https://mandalatickets.com/en/tulum/events/bonbonniere/nye-cuevas-xandro-dec31",
+   "nye": true
+  },
+  {
+   "date": "2026-12-31",
+   "name": "Mera Room",
+   "venue": "Gitano Beach",
+   "type": "beach",
+   "tickets": "https://tf.link/n3vtdcpv",
+   "nye": true
+  },
+  {
+   "date": "2026-12-31",
+   "name": "Dixon",
+   "venue": "KŌOKAY Beach",
+   "type": "beach",
+   "tickets": "https://tf.link/3fww9pps",
+   "nye": true
+  },
+  {
+   "date": "2026-12-31",
+   "name": "New Year's Eve at Nômade Beach",
+   "venue": "Nômade Beach",
+   "type": "beach",
+   "tickets": "https://tf.link/qup6bxih",
+   "nye": true
+  },
+  {
+   "date": "2026-12-31",
+   "name": "White Party",
+   "venue": "Ahau Beach",
+   "type": "beach",
+   "tickets": "https://tf.link/hurmezzv",
+   "nye": true
+  },
+  {
+   "date": "2026-12-31",
+   "name": "Renaissance",
+   "venue": "Zamna Jungle Festival",
+   "type": "festival",
+   "tickets": "https://zamnafestival.com/events/renaissance-tulum-nye",
+   "nye": true,
+   "zamna": true
+  },
+  {
+   "date": "2027-01-01",
+   "name": "Tripolism",
+   "venue": "Bagatelle Beach",
+   "type": "beach",
+   "tickets": "https://mandalatickets.com/es/tulum/disco/bagatelle?r=wKNBnNTi"
+  },
+  {
+   "date": "2027-01-01",
+   "name": "Defiinition LA ... DIA 1",
+   "venue": "KŌOKAY Beach",
+   "type": "beach",
+   "tickets": "https://xceed.me/en/tulum/event/defiinition-la-dia-1/254203/channel/ashley-cummins-1"
+  },
+  {
+   "date": "2027-01-01",
+   "name": "Maxi Meraki",
+   "venue": "Bonbonniere Nightclub",
+   "type": "club",
+   "tickets": "https://mandalatickets.com/en/tulum/events/bonbonniere/maxi-meraki-jan01"
+  },
+  {
+   "date": "2027-01-02",
+   "name": "Aaron Sevilla x Afrodise",
+   "venue": "Ahau Beach",
+   "type": "beach",
+   "tickets": "https://tf.link/hnxxjbn3"
+  },
+  {
+   "date": "2027-01-02",
+   "name": "¿PorQuéNo? Day Festival ft. Indo Warehouse",
+   "venue": "Vesica Cenote",
+   "type": "cenote",
+   "tickets": "https://tf.link/zts47tqr"
+  },
+  {
+   "date": "2027-01-02",
+   "name": "Tom & Collins",
+   "venue": "Bonbonniere Nightclub",
+   "type": "club",
+   "tickets": "https://mandalatickets.com/en/tulum/events/bonbonniere/tom-collins-jan02"
+  },
+  {
+   "date": "2027-01-02",
+   "name": "Amnesia 50 Years World Tour",
+   "venue": "Zamna Jungle Festival",
+   "type": "festival",
+   "tickets": "https://zamnafestival.com/events/zamnaamnesia50",
+   "zamna": true
+  },
+  {
+   "date": "2027-01-03",
+   "name": "&ME",
+   "venue": "Ikal Arena Beach",
+   "type": "beach",
+   "tickets": "https://boletomovil.com/evento/and-me-tulum-2027-01-03?rp=AShC"
+  },
+  {
+   "date": "2027-01-03",
+   "name": "¿PorQuéNo? Day Festival ft. AMÉMÉ",
+   "venue": "Vesica Cenote",
+   "type": "cenote",
+   "tickets": "https://tf.link/ebzopywz"
+  },
+  {
+   "date": "2027-01-03",
+   "name": "All Day I Dream by Lee Burridge",
+   "venue": "Bagatelle Beach",
+   "type": "beach",
+   "tickets": "https://mandalatickets.com/es/tulum/disco/bagatelle?r=wKNBnNTi"
+  },
+  {
+   "date": "2027-01-03",
+   "name": "Scenarios",
+   "venue": "Papaya Playa Project",
+   "type": "beach",
+   "tickets": "https://www.ticketfairy.com/event/papaya-playa-project-presents-scenarios-3jan-2027"
+  },
+  {
+   "date": "2027-01-03",
+   "name": "Ancestral Soul Presents: Marten Lou",
+   "venue": "Bonbonniere Nightclub",
+   "type": "club",
+   "tickets": "https://mandalatickets.com/en/tulum/events/bonbonniere/ancestral-soul-marten-lou-jan03"
+  },
+  {
+   "date": "2027-01-04",
+   "name": "Monolink",
+   "venue": "Bagatelle Beach",
+   "type": "beach",
+   "tickets": "https://mandalatickets.com/es/tulum/disco/bagatelle?r=wKNBnNTi"
+  },
+  {
+   "date": "2027-01-04",
+   "name": "Cocoon",
+   "venue": "KŌOKAY Beach",
+   "type": "beach",
+   "tickets": "https://xceed.me/en/tulum/event/cocoon-x-kookay-tulum/253248/channel/ashley-cummins-1"
+  },
+  {
+   "date": "2027-01-04",
+   "name": "Anyma presents ÆDEN Tulum",
+   "venue": "Zamna Jungle Festival",
+   "type": "festival",
+   "tickets": "https://zamnafestival.com/events/Anyma-Tulum2026",
+   "zamna": true
+  },
+  {
+   "date": "2027-01-05",
+   "name": "Balance Tulum",
+   "venue": "Ahau Beach",
+   "type": "beach",
+   "tickets": "https://tf.link/wesbrckf"
+  },
+  {
+   "date": "2027-01-05",
+   "name": "Mahmut Orhan",
+   "venue": "Bagatelle Beach",
+   "type": "beach",
+   "tickets": "https://mandalatickets.com/es/tulum/disco/bagatelle?r=wKNBnNTi"
+  },
+  {
+   "date": "2027-01-05",
+   "name": "Alex Wann x 7 Realms Festival",
+   "venue": "Kuul Beach",
+   "type": "beach",
+   "tickets": "https://site.fourvenues.com/en/ashley-cummins/events/7-realms---solar-w-alex-wann-05-01-2027-EEUC"
+  },
+  {
+   "date": "2027-01-05",
+   "name": "Rafael Presents Cheetah Print Party",
+   "venue": "Papaya Playa Project",
+   "type": "beach",
+   "tickets": "https://www.ticketfairy.com/event/papaya-playa-project-presents-cheetah-print-music-by-rafael-5jan2027"
+  },
+  {
+   "date": "2027-01-05",
+   "name": "Damian Lazarus",
+   "venue": "Bonbonniere Nightclub",
+   "type": "club",
+   "tickets": "https://mandalatickets.com/en/tulum/events/bonbonniere/damian-lazarus-jan05"
+  },
+  {
+   "date": "2027-01-06",
+   "name": "Black Coffee",
+   "venue": "Zamna Jungle Festival",
+   "type": "festival",
+   "tickets": "https://zamnafestival.com/events/black-coffee-tulum2026",
+   "zamna": true
+  },
+  {
+   "date": "2027-01-07",
+   "name": "Chris Luno x 7 Realms Festival",
+   "venue": "Tulumania Beach",
+   "type": "beach",
+   "tickets": "https://www.fourvenues.com/ashley-cummins/events/7-realms---new-moon-w-chris-luno-07-01-20271-HV9B"
+  },
+  {
+   "date": "2027-01-07",
+   "name": "Solomun",
+   "venue": "Tehmplo Jungle",
+   "type": "jungle",
+   "tickets": "https://ingresse.com/tehmplo-solomun/"
+  },
+  {
+   "date": "2027-01-08",
+   "name": "Sinego x Gypsy Disco",
+   "venue": "Gitano Jungle",
+   "type": "jungle",
+   "tickets": "https://tf.link/rd29jeqo"
+  },
+  {
+   "date": "2027-01-08",
+   "name": "Marco Carola",
+   "venue": "Bagatelle Beach",
+   "type": "beach",
+   "tickets": "https://mandalatickets.com/es/tulum/disco/bagatelle?r=wKNBnNTi"
+  },
+  {
+   "date": "2027-01-08",
+   "name": "Adriatique presents X Tulum",
+   "venue": "Zamna Jungle Festival",
+   "type": "festival",
+   "tickets": "https://zamnafestival.com/events/Adriatique-present-XTulum",
+   "zamna": true
+  },
+  {
+   "date": "2027-01-09",
+   "name": "Franky Rizardo",
+   "venue": "Bagatelle Beach",
+   "type": "beach",
+   "tickets": "https://mandalatickets.com/es/tulum/disco/bagatelle?r=wKNBnNTi"
+  },
+  {
+   "date": "2027-01-09",
+   "name": "Day Zero Tulum",
+   "venue": "",
+   "type": "jungle",
+   "tickets": "https://day-zero-tulum.ingresse.com/en/"
+  },
+  {
+   "date": "2027-01-10",
+   "name": "Echonomist & Jenia Tarsol",
+   "venue": "Bagatelle Beach",
+   "type": "beach",
+   "tickets": "https://mandalatickets.com/es/tulum/disco/bagatelle?r=wKNBnNTi"
+  },
+  {
+   "date": "2027-01-10",
+   "name": "Adam Port",
+   "venue": "Zamna Jungle Festival",
+   "type": "festival",
+   "tickets": "https://zamnafestival.com/events/adam-port-tulum2026",
+   "zamna": true
+  },
+  {
+   "date": "2027-01-14",
+   "name": "Playground Camp Fundraiser",
+   "venue": "KŌOKAY Beach",
+   "type": "beach",
+   "tickets": "https://xceed.me/en/tulum/event/playground-camp-fundraiser/253987/channel/ashley-cummins-1"
+  }
+ ]
+}
