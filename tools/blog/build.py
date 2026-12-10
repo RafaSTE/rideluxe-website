@@ -282,7 +282,7 @@ def nice_date(iso, lang):
 def chrome(lang):
     src = read('cancun-airport-to-tulum.html' if lang == 'en' else 'es/transporte-aeropuerto-cancun.html')
     head_links = re.search(r'<link rel="icon".*?display=swap" rel="stylesheet">', src, re.S).group(0)
-    styles = '\n'.join(s for s in re.findall(r'<style(?: id="[^"]*")?>.*?</style>', src, re.S) if 'id="blog-css"' not in s)
+    styles = '\n'.join(s for s in re.findall(r'<style(?: id="[^"]*")?>.*?</style>', src, re.S) if 'id="blog-css"' not in s and 'id="bp-lazy-css"' not in s)
     nav = re.search(r'<nav id="nav">.*?</nav>', src, re.S).group(0)
     nav = nav.replace(' aria-current="page"', '')
     blog_href = '/blog' if lang == 'en' else '/es/blog'

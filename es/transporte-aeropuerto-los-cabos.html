@@ -714,6 +714,18 @@ footer ul a{color:rgba(255,255,255,.85)!important}
   .eyebrow-s,.ap-code,.tier,.tier-name,.swipe-hint,.spot .dt,.know .k,.factbox .k,footer h4,.lbl{font-size:12.5px!important}
 }
 </style>
+<style id="bp-lazy-css">
+.bp-lazy{display:grid;gap:10px;align-content:start;height:auto!important;min-height:0;padding:18px 16px;background:#fff;border-radius:2px;color:#00272B;cursor:pointer;text-align:left;border:0;width:100%;font:inherit}
+.bp-lazy .bp-h{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:600;line-height:1.1;color:#00272B}
+.bp-lazy .bp-sub{font-size:14.5px;line-height:1.45;color:#3d5558}
+.bp-lazy .bp-f{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.bp-lazy .bp-f span{display:block;border:1px solid #d6e2e0;border-radius:6px;padding:10px 11px;font-size:14px;color:#5b7174;background:#f7faf9}
+.bp-lazy .bp-go{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border-radius:2px;background:#00272B;color:#fff;font-size:14px;letter-spacing:1.2px;text-transform:uppercase;font-weight:500}
+.bp-lazy:hover .bp-go,.bp-lazy:focus-visible .bp-go{background:#046567}
+.bp-lazy:focus-visible{outline:3px solid #9FE1CB;outline-offset:3px}
+.bp-lazy.bp-loading .bp-go{background:#046567}
+@media(min-width:981px){.bp-lazy{min-height:clamp(500px,calc(100vh - 240px),660px)}}
+</style>
 <style id="nav-dd">
 nav .dd{position:relative;display:flex;align-items:center}
 nav .dd-btn{background:none;border:0;padding:0;margin:0;cursor:pointer;font-family:inherit;color:#fff;text-transform:uppercase;display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
@@ -733,13 +745,13 @@ nav .dd-menu a:after{display:none!important}
 }
 @media(min-width:1320px){nav .dd-btn{font-size:12.5px;letter-spacing:1.4px}}
 @media(max-width:980px){
-  nav .links{justify-content:flex-start!important;overflow-y:auto;padding:96px 0 48px}
+  nav .links{justify-content:flex-start!important;overflow-y:auto;padding:92px 0 44px;gap:20px!important}
   nav .links>:first-child{margin-top:auto}
   nav .links>:last-child{margin-bottom:auto}
   nav .dd{flex-direction:column;gap:0}
-  nav .dd-btn{font-size:15px;letter-spacing:2.5px;font-weight:400}
-  nav .dd.open .dd-menu{display:flex;flex-direction:column;align-items:center;gap:16px;margin-top:20px;padding:16px 28px;border-top:1px solid rgba(159,225,203,.25);border-bottom:1px solid rgba(159,225,203,.25)}
-  nav .dd-menu a{font-size:13px!important;letter-spacing:1.6px!important;color:#9FE1CB!important}
+  nav .dd-btn{display:none}
+  nav .dd-menu{display:flex!important;flex-direction:column;align-items:center;gap:15px;padding:0 28px 18px;border-bottom:1px solid rgba(159,225,203,.25)}
+  nav .dd-menu a{font-size:14px!important;letter-spacing:1.6px!important;color:#9FE1CB!important}
 }
 </style>
 <style id="guides-css">
@@ -806,7 +818,7 @@ nav .dd-menu a:after{display:none!important}
         <span class="bp-eyebrow">Cotiza tu viaje</span>
         <span class="bp-meta">Precio al instante &middot; Confirmación en minutos</span>
       </div>
-      <iframe class="bp-frame" src="https://book.serendipityexperiencesmx.com/?f=f7lmzlai&amp;language=es" title="Reserva Ride Luxe: elige origen, destino, fecha y vehículo para ver tu precio" allow="geolocation" loading="lazy"></iframe>
+      <button type="button" class="bp-frame bp-lazy" data-src="https://book.serendipityexperiencesmx.com/?f=f7lmzlai&amp;language=es" data-title="Reserva Ride Luxe: elige origen, destino, fecha y vehículo para ver tu precio" data-wait="Cargando reservas…" aria-label="Ver precios y reservar"><span class="bp-h">Ve tu precio</span><span class="bp-sub">Recogida, destino, fecha y vehículo. Un precio fijo por todo el vehículo.</span><span class="bp-f"><span>Recogida</span><span>Destino</span><span>Fecha y hora</span><span>Pasajeros</span></span><span class="bp-go">Ver precios y reservar &rarr;</span></button>
       <a class="bp-alt" href="https://book.serendipityexperiencesmx.com/?f=f7lmzlai&amp;language=es" target="_blank" rel="noopener">Abrir la reserva en otra pestaña &nearr;</a>
     </div>
   </div>
@@ -946,6 +958,24 @@ var w=p.querySelector('.wrap');if(!w||w.scrollHeight<1300)return;var lim=820,m=w
 var es=document.documentElement.lang==='es',b=document.createElement('button');b.type='button';b.className='btn btn-ghost prose-more';
 b.textContent=es?'Leer más':'Read more';b.setAttribute('aria-expanded','false');
 b.addEventListener('click',function(){p.classList.remove('is-collapsed');w.style.maxHeight='';b.remove()});w.insertAdjacentElement('afterend',b);})();
+</script>
+<script id="bp-lazy-js">
+(function(){
+  function load(el){
+    if(el.getAttribute('data-done'))return;el.setAttribute('data-done','1');
+    el.classList.add('bp-loading');var g=el.querySelector('.bp-go');if(g)g.textContent=el.getAttribute('data-wait');
+    var f=document.createElement('iframe');f.className='bp-frame';f.src=el.getAttribute('data-src');f.title=el.getAttribute('data-title');f.setAttribute('allow','geolocation');
+    f.style.position='absolute';f.style.left='-9999px';f.style.visibility='hidden';
+    var swap=function(){if(!f.parentNode)return;f.style.position='';f.style.left='';f.style.visibility='';if(el.parentNode)el.parentNode.removeChild(el)};
+    f.addEventListener('load',swap);setTimeout(swap,6000);el.parentNode.insertBefore(f,el.nextSibling);
+  }
+  var cards=document.querySelectorAll('.bp-lazy');
+  cards.forEach(function(el){el.addEventListener('click',function(){load(el)})});
+  if(window.matchMedia&&window.matchMedia('(min-width:981px) and (hover:hover)').matches){
+    var go=function(){setTimeout(function(){cards.forEach(load)},1200)};
+    if(document.readyState==='complete')go();else window.addEventListener('load',go);
+  }
+})();
 </script>
 <script id="nav-dd-js">
 (function(){
