@@ -546,7 +546,32 @@ def update_sitemap(posts):
                        '    <image:image>\n      <image:loc>%s/images/%s</image:loc>\n      <image:title>%s</image:title>\n    </image:image>\n  </url>' % (
                            SITE, post_url(p), p['updated'], SITE, img, esc(IMG[img][p['lang']])))
     sm = sm.replace('</urlset>', '\n'.join(entries) + '\n</urlset>')
+    sm = refresh_site_lastmod(sm)
     write('sitemap.xml', sm)
+
+
+def refresh_site_lastmod(sm):
+    """Set <lastmod> of every non-blog page to the date its file last changed in git."""
+    import subprocess
+    def file_for(loc):
+        path = loc[len(SITE):].strip('/')
+        for cand in ((path or 'index') + '.html', path + '/index.html'):
+            if os.path.exists(os.path.join(ROOT, cand)):
+                return cand
+        return None
+    def fix(m):
+        loc, block = m.group(1), m.group(0)
+        if '/blog' in loc[len(SITE):]:
+            return block
+        f = file_for(loc)
+        if not f:
+            return block
+        try:
+            d = subprocess.run(['git', 'log', '-1', '--format=%cs', '--', f], cwd=ROOT, capture_output=True, text=True).stdout.strip()
+        except Exception:
+            d = ''
+        return re.sub(r'<lastmod>[^<]*</lastmod>', '<lastmod>%s</lastmod>' % d, block, count=1) if d else block
+    return re.sub(r'<url>\s*<loc>([^<]+)</loc>.*?</url>', fix, sm, flags=re.S)
 
 
 def main():
