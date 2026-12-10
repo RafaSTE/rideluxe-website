@@ -4,8 +4,12 @@ Update the JSON (add, remove or change events, bump "updated"), then run from th
 repo root:  python3 tools/events/build.py
 Past events also hide themselves in the browser, so the page never shows a party
 that already happened, even between updates.
+
+Flyers: save each official flyer as <slug>.jpg/.png/.webp in any folder (slug = date +
+event name, printed by --slugs) and run  python3 tools/events/build.py --flyers FOLDER
+to make the 240px squares in images/events/. Events without a flyer get a date tile.
 """
-import datetime, importlib.util, json, os, re, urllib.parse
+import datetime, glob, importlib.util, json, os, re, subprocess, sys, unicodedata, urllib.parse
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 spec = importlib.util.spec_from_file_location('blog', os.path.join(ROOT, 'tools', 'blog', 'build.py'))
@@ -17,8 +21,9 @@ DATA = '_events/tulum-season.json'
 OUT = 'tulum-festival-season.html'
 URL = SITE + '/tulum-festival-season'
 WA_RL = '529841814911'
-HERO_IMG = 'ondemand-experience.jpg'
-HERO_ALT = 'Friends laughing in the back of a Ride Luxe van at night'
+HERO_IMG = 'events/cover-collage.jpg'
+HERO_ALT = 'Official flyers of Tulum festival season parties'
+FLYERS = 'images/events'
 
 TYPE = {'beach': 'Beach club', 'jungle': 'Jungle', 'cenote': 'Cenote', 'club': 'Nightclub', 'festival': 'Festival'}
 FILTERS = [('all', 'All'), ('week', 'Next 7 days'), ('nye', "New Year's Eve"), ('zamna', 'Zamna'),
@@ -45,6 +50,34 @@ def wa(number, text):
     return 'https://wa.me/%s?text=%s' % (number, urllib.parse.quote(text))
 
 
+def slug(e):
+    n = unicodedata.normalize('NFKD', e['name']).encode('ascii', 'ignore').decode().lower()
+    return e['date'] + '-' + re.sub(r'[^a-z0-9]+', '-', n).strip('-')[:40]
+
+
+def flyer(e, size=120, cls='fl'):
+    f = '%s/%s.jpg' % (FLYERS, slug(e))
+    if os.path.exists(os.path.join(ROOT, f)):
+        return '<img class="%s" src="/%s" alt="%s" width="%d" height="%d" loading="lazy" decoding="async">' % (
+            cls, f, esc('%s flyer' % e['name']), size, size)
+    x = d(e['date'])
+    return '<span class="%s ph" aria-hidden="true"><b>%d</b>%s</span>' % (cls, x.day, MONTHS[x.month - 1][:3])
+
+
+def make_flyers(folder):
+    os.makedirs(os.path.join(ROOT, FLYERS), exist_ok=True)
+    n = 0
+    for src in sorted(glob.glob(os.path.join(folder, '*'))):
+        name, ext = os.path.splitext(os.path.basename(src))
+        if ext.lower() not in ('.jpg', '.jpeg', '.png', '.webp'):
+            continue
+        out = os.path.join(ROOT, FLYERS, name + '.jpg')
+        subprocess.run(['convert', src + '[0]', '-auto-orient', '-thumbnail', '240x240^', '-gravity', 'center', '-extent', '240x240',
+                        '-strip', '-interlace', 'Plane', '-quality', '74', out], check=True)
+        n += 1
+    print('flyers processed:', n)
+
+
 def venue_label(e):
     return e['venue'] or 'Jungle venue near Tulum, location sent to ticket holders'
 
@@ -63,7 +96,7 @@ def event_li(e):
     if e.get('nye'):
         tags.append('NYE')
     tags.append('Zamna' if e.get('zamna') else TYPE.get(e['type'], 'Party'))
-    return ('<li class="ev" data-d="%s" data-t="%s"%s%s><div class="ev-m"><h4>%s</h4><p class="vn">%s %s</p></div>'
+    return ('<li class="ev" data-d="%s" data-t="%s"%s%s>' + flyer(e) + '<div class="ev-m"><h4>%s</h4><p class="vn">%s %s</p></div>'
             '<div class="bt">%s<a class="ride" href="%s" target="_blank" rel="noopener">Ride</a></div></li>') % (
         e['date'], e['type'], ' data-nye="1"' if e.get('nye') else '', ' data-z="1"' if e.get('zamna') else '',
         esc(e['name']), esc(venue_label(e)), ''.join('<span class="tg">%s</span>' % esc(t) for t in tags), tix(e), esc(ride_link(e)))
@@ -85,7 +118,12 @@ CSS = '''<style id="events-css">
 .day h3{font:500 13.5px 'Jost',sans-serif;letter-spacing:1.5px;text-transform:uppercase;color:var(--mint);padding-bottom:10px;border-bottom:1px solid var(--line-strong)}
 .day h3 .now{background:var(--mint);color:#00272B;padding:2px 7px;margin-left:8px;font-size:11.5px}
 .evl{list-style:none;margin:0;padding:0}
-.ev{display:grid;grid-template-columns:1fr auto;gap:10px 18px;align-items:center;padding:15px 0;border-bottom:1px solid var(--line)}
+.ev{display:grid;grid-template-columns:112px minmax(0,1fr) auto;gap:10px 20px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}
+.fl{width:112px;height:112px;object-fit:cover;display:block;background:#06353a;border:1px solid var(--line)}
+.ph{display:flex;flex-direction:column;align-items:center;justify-content:center;font:500 13px 'Jost',sans-serif;letter-spacing:1.4px;text-transform:uppercase;color:var(--mint);background:linear-gradient(135deg,#046567,#00272B)}
+.ph b{font-family:'Cormorant Garamond',serif;font-size:40px;line-height:1;color:#fff;font-weight:500;letter-spacing:0}
+.zf{width:48px;height:48px;object-fit:cover;display:block}
+.zf.ph b{font-size:20px}
 .ev h4{font-family:'Cormorant Garamond',serif;font-size:23px;line-height:1.15;color:#fff;font-weight:500}
 .ev .vn{font-size:14.5px;line-height:1.45;color:rgba(255,255,255,.8);margin-top:4px}
 .tg{display:inline-block;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--mint);border:1px solid var(--line-strong);padding:1px 7px;margin:2px 0 0 6px;white-space:nowrap}
@@ -102,7 +140,7 @@ CSS = '''<style id="events-css">
 .fcard h2{font-size:clamp(28px,3vw,38px)}
 .fcard p{font-size:16px;line-height:1.6;color:rgba(255,255,255,.86);margin-bottom:16px}
 .zl{list-style:none;margin:0 0 20px;padding:0}
-.zl li{display:grid;grid-template-columns:62px 1fr auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.zl li{display:grid;grid-template-columns:48px 52px minmax(0,1fr) auto;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
 .zl b{font-weight:500;color:var(--mint);font-size:14px;letter-spacing:.6px}
 .zl span{color:#fff;font-size:16px;line-height:1.35}
 .zl a{min-height:36px;padding:0 12px;font-size:11.5px}
@@ -119,15 +157,18 @@ CSS = '''<style id="events-css">
 .ev-sec .faq p{font-size:16px;line-height:1.65;color:rgba(255,255,255,.86)}
 @media(max-width:760px){
   .ev-sec{padding:48px 0 10px}
-  .ev{gap:8px 12px;padding:14px 0}
+  .ev{grid-template-columns:88px minmax(0,1fr);gap:8px 14px;padding:14px 0;align-items:start}
+  .fl{width:88px;height:88px;grid-row:span 2}
+  .ph b{font-size:30px}
   .ev h4{font-size:21px}
-  .bt{flex-direction:column;gap:6px}
-  .bt a{min-height:38px;min-width:92px;padding:0 10px;font-size:11.5px}
+  .bt{gap:8px}
+  .bt a{min-height:38px;padding:0 14px;font-size:11.5px;flex:1}
   .ev-jump{gap:6px;justify-content:center}
   .ev-jump a{font-size:11px;padding:7px 9px;letter-spacing:1px}
   .feat{grid-template-columns:1fr}
   .fcard{padding:22px 18px}
-  .zl li{grid-template-columns:54px 1fr auto}
+  .zl li{grid-template-columns:44px 46px minmax(0,1fr) auto;gap:10px}
+  .zf{width:44px;height:44px}
   .ev-sec .bfilters{top:58px}
 }
 </style>'''
@@ -177,7 +218,7 @@ def main():
         '<button class="bf%s" data-f="%s" aria-pressed="%s">%s</button>' % (' on' if k == 'all' else '', k, 'true' if k == 'all' else 'false', esc(v))
         for k, v in FILTERS)
 
-    zam_li = ''.join('<li><b>%s</b><span>%s</span>%s</li>' % (short_date(e['date']), esc(e['name']), tix(e)) for e in zam)
+    zam_li = ''.join('<li>%s<b>%s</b><span>%s</span>%s</li>' % (flyer(e, 48, 'zf'), short_date(e['date']), esc(e['name']), tix(e)) for e in zam)
     zam_ride = wa(WA_RL, 'Hi Ride Luxe! I need a round trip to Zamna (UX Arena) on ____. Pickup at: ')
     dz_html = ''
     if dz:
@@ -235,7 +276,7 @@ def main():
     %(filters)s
     %(days)s
     <p class="ev-empty" hidden>No parties in this filter right now. New dates are added every week.</p>
-    <p class="ev-note">Lineups, dates and prices are set by each venue and can change, so check the ticket page before you go. Ticket links are partner links.</p>
+    <p class="ev-note">Lineups, dates and prices are set by each venue and can change, so check the ticket page before you go. Ticket links are partner links. Event flyers belong to each organizer.</p>
   </div>
 </section>
 
@@ -321,4 +362,9 @@ def main():
 
 
 if __name__ == '__main__':
+    if '--flyers' in sys.argv:
+        make_flyers(sys.argv[sys.argv.index('--flyers') + 1])
+    if '--slugs' in sys.argv:
+        for e in json.load(open(os.path.join(ROOT, DATA), encoding='utf8'))['events']:
+            print(slug(e), '|', e['name'])
     main()
