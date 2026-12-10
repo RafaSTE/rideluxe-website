@@ -1,11 +1,15 @@
-"""Makes the booking engine load on demand instead of with the page.
+"""Loads the booking engine right after the page, not with it.
 
 The GoodJourney iframe pulls about 2.5 MB of scripts (plus tag manager, chat
-and pixel) the moment a page opens, which makes phones slow. This replaces each
-<iframe class="bp-frame"> with a light booking card:
+and pixel). Loading it together with the page made phones slow. This replaces
+each <iframe class="bp-frame"> with a light placeholder of the same size that
+looks like the form, then puts the real engine in its place by itself:
 
-  - on phones and tablets the real engine loads when the visitor taps the card;
-  - on desktops it loads by itself shortly after the page has finished loading.
+  - it starts loading once the page has finished loading and the booking
+    panel is on screen or close to it (no tap needed);
+  - the engine is swapped in only when it is ready, so nothing jumps;
+  - a tap on the placeholder loads it at once; with Data Saver on, it waits
+    for the tap.
 
 Idempotent: run again any time. From the repo root:  python3 tools/booking_facade.py
 """
@@ -19,7 +23,7 @@ TXT = {
 }
 
 CSS = '''<style id="bp-lazy-css">
-.bp-lazy{display:grid;gap:10px;align-content:start;height:auto!important;min-height:0;padding:18px 16px;background:#fff;border-radius:2px;color:#00272B;cursor:pointer;text-align:left;border:0;width:100%;font:inherit}
+.bp-lazy{display:grid;gap:10px;align-content:start;overflow:hidden;padding:18px 16px;background:#fff;border-radius:2px;color:#00272B;cursor:pointer;text-align:left;border:0;width:100%;font:inherit}
 .bp-lazy .bp-h{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:600;line-height:1.1;color:#00272B}
 .bp-lazy .bp-sub{font-size:14.5px;line-height:1.45;color:#3d5558}
 .bp-lazy .bp-f{display:grid;grid-template-columns:1fr 1fr;gap:8px}
@@ -28,25 +32,28 @@ CSS = '''<style id="bp-lazy-css">
 .bp-lazy:hover .bp-go,.bp-lazy:focus-visible .bp-go{background:#046567}
 .bp-lazy:focus-visible{outline:3px solid #9FE1CB;outline-offset:3px}
 .bp-lazy.bp-loading .bp-go{background:#046567}
-@media(min-width:981px){.bp-lazy{min-height:clamp(500px,calc(100vh - 240px),660px)}}
 </style>'''
 
 JS = '''<script id="bp-lazy-js">
 (function(){
-  function load(el){
-    if(el.getAttribute('data-done'))return;el.setAttribute('data-done','1');
-    el.classList.add('bp-loading');var g=el.querySelector('.bp-go');if(g)g.textContent=el.getAttribute('data-wait');
+  var cards=[].slice.call(document.querySelectorAll('.bp-lazy'));if(!cards.length)return;
+  function show(el){var f=el._f;if(!f||!el.parentNode)return;f.style.cssText='';el.parentNode.removeChild(el)}
+  function load(el,tap){
+    if(tap&&!el._tap){el._tap=1;el.classList.add('bp-loading');var g=el.querySelector('.bp-go');if(g)g.textContent=el.getAttribute('data-wait');setTimeout(function(){show(el)},6000)}
+    if(el._f)return;
     var f=document.createElement('iframe');f.className='bp-frame';f.src=el.getAttribute('data-src');f.title=el.getAttribute('data-title');f.setAttribute('allow','geolocation');
-    f.style.position='absolute';f.style.left='-9999px';f.style.visibility='hidden';
-    var swap=function(){if(!f.parentNode)return;f.style.position='';f.style.left='';f.style.visibility='';if(el.parentNode)el.parentNode.removeChild(el)};
-    f.addEventListener('load',swap);setTimeout(swap,6000);el.parentNode.insertBefore(f,el.nextSibling);
+    f.style.cssText='position:absolute;left:-9999px;top:0;visibility:hidden';
+    f.addEventListener('load',function(){setTimeout(function(){show(el)},el._tap?0:600)});
+    el.parentNode.insertBefore(f,el.nextSibling);el._f=f;
   }
-  var cards=document.querySelectorAll('.bp-lazy');
-  cards.forEach(function(el){el.addEventListener('click',function(){load(el)})});
-  if(window.matchMedia&&window.matchMedia('(min-width:981px) and (hover:hover)').matches){
-    var go=function(){setTimeout(function(){cards.forEach(load)},1200)};
-    if(document.readyState==='complete')go();else window.addEventListener('load',go);
+  cards.forEach(function(el){el.addEventListener('click',function(){load(el,1)})});
+  var c=navigator.connection;if(c&&c.saveData)return;
+  function start(){
+    if(!('IntersectionObserver' in window)){cards.forEach(function(el){load(el)});return}
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){io.unobserve(e.target);load(e.target)}})},{rootMargin:'0px 0px 900px 0px'});
+    cards.forEach(function(el){io.observe(el)});
   }
+  if(document.readyState==='complete')setTimeout(start,200);else window.addEventListener('load',function(){setTimeout(start,200)});
 })();
 </script>'''
 

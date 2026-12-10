@@ -796,18 +796,6 @@ footer ul a{color:rgba(255,255,255,.85)!important}
   .eyebrow-s,.ap-code,.tier,.tier-name,.swipe-hint,.spot .dt,.know .k,.factbox .k,footer h4,.lbl{font-size:12.5px!important}
 }
 </style>
-<style id="bp-lazy-css">
-.bp-lazy{display:grid;gap:10px;align-content:start;height:auto!important;min-height:0;padding:18px 16px;background:#fff;border-radius:2px;color:#00272B;cursor:pointer;text-align:left;border:0;width:100%;font:inherit}
-.bp-lazy .bp-h{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:600;line-height:1.1;color:#00272B}
-.bp-lazy .bp-sub{font-size:14.5px;line-height:1.45;color:#3d5558}
-.bp-lazy .bp-f{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.bp-lazy .bp-f span{display:block;border:1px solid #d6e2e0;border-radius:6px;padding:10px 11px;font-size:14px;color:#5b7174;background:#f7faf9}
-.bp-lazy .bp-go{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border-radius:2px;background:#00272B;color:#fff;font-size:14px;letter-spacing:1.2px;text-transform:uppercase;font-weight:500}
-.bp-lazy:hover .bp-go,.bp-lazy:focus-visible .bp-go{background:#046567}
-.bp-lazy:focus-visible{outline:3px solid #9FE1CB;outline-offset:3px}
-.bp-lazy.bp-loading .bp-go{background:#046567}
-@media(min-width:981px){.bp-lazy{min-height:clamp(500px,calc(100vh - 240px),660px)}}
-</style>
 <style id="nav-dd">
 nav .dd{position:relative;display:flex;align-items:center}
 nav .dd-btn{background:none;border:0;padding:0;margin:0;cursor:pointer;font-family:inherit;color:#fff;text-transform:uppercase;display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
@@ -835,6 +823,17 @@ nav .dd-menu a:after{display:none!important}
   nav .dd-menu{display:flex!important;flex-direction:column;align-items:center;gap:15px;padding:0 28px 18px;border-bottom:1px solid rgba(159,225,203,.25)}
   nav .dd-menu a{font-size:14px!important;letter-spacing:1.6px!important;color:#9FE1CB!important}
 }
+</style>
+<style id="bp-lazy-css">
+.bp-lazy{display:grid;gap:10px;align-content:start;overflow:hidden;padding:18px 16px;background:#fff;border-radius:2px;color:#00272B;cursor:pointer;text-align:left;border:0;width:100%;font:inherit}
+.bp-lazy .bp-h{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:600;line-height:1.1;color:#00272B}
+.bp-lazy .bp-sub{font-size:14.5px;line-height:1.45;color:#3d5558}
+.bp-lazy .bp-f{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.bp-lazy .bp-f span{display:block;border:1px solid #d6e2e0;border-radius:6px;padding:10px 11px;font-size:14px;color:#5b7174;background:#f7faf9}
+.bp-lazy .bp-go{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border-radius:2px;background:#00272B;color:#fff;font-size:14px;letter-spacing:1.2px;text-transform:uppercase;font-weight:500}
+.bp-lazy:hover .bp-go,.bp-lazy:focus-visible .bp-go{background:#046567}
+.bp-lazy:focus-visible{outline:3px solid #9FE1CB;outline-offset:3px}
+.bp-lazy.bp-loading .bp-go{background:#046567}
 </style>
 </head>
 <body>
@@ -1102,24 +1101,6 @@ var es=document.documentElement.lang==='es',b=document.createElement('button');b
 b.textContent=es?'Leer más':'Read more';b.setAttribute('aria-expanded','false');
 b.addEventListener('click',function(){p.classList.remove('is-collapsed');w.style.maxHeight='';b.remove()});w.insertAdjacentElement('afterend',b);})();
 </script>
-<script id="bp-lazy-js">
-(function(){
-  function load(el){
-    if(el.getAttribute('data-done'))return;el.setAttribute('data-done','1');
-    el.classList.add('bp-loading');var g=el.querySelector('.bp-go');if(g)g.textContent=el.getAttribute('data-wait');
-    var f=document.createElement('iframe');f.className='bp-frame';f.src=el.getAttribute('data-src');f.title=el.getAttribute('data-title');f.setAttribute('allow','geolocation');
-    f.style.position='absolute';f.style.left='-9999px';f.style.visibility='hidden';
-    var swap=function(){if(!f.parentNode)return;f.style.position='';f.style.left='';f.style.visibility='';if(el.parentNode)el.parentNode.removeChild(el)};
-    f.addEventListener('load',swap);setTimeout(swap,6000);el.parentNode.insertBefore(f,el.nextSibling);
-  }
-  var cards=document.querySelectorAll('.bp-lazy');
-  cards.forEach(function(el){el.addEventListener('click',function(){load(el)})});
-  if(window.matchMedia&&window.matchMedia('(min-width:981px) and (hover:hover)').matches){
-    var go=function(){setTimeout(function(){cards.forEach(load)},1200)};
-    if(document.readyState==='complete')go();else window.addEventListener('load',go);
-  }
-})();
-</script>
 <script id="nav-dd-js">
 (function(){
   function close(d){d.classList.remove('open');var b=d.querySelector('.dd-btn');if(b)b.setAttribute('aria-expanded','false')}
@@ -1128,6 +1109,28 @@ b.addEventListener('click',function(){p.classList.remove('is-collapsed');w.style
   });
   document.addEventListener('click',function(e){document.querySelectorAll('nav .dd.open').forEach(function(d){if(!d.contains(e.target))close(d)})});
   document.addEventListener('keydown',function(e){if(e.key==='Escape')document.querySelectorAll('nav .dd.open').forEach(function(d){close(d);d.querySelector('.dd-btn').focus()})});
+})();
+</script>
+<script id="bp-lazy-js">
+(function(){
+  var cards=[].slice.call(document.querySelectorAll('.bp-lazy'));if(!cards.length)return;
+  function show(el){var f=el._f;if(!f||!el.parentNode)return;f.style.cssText='';el.parentNode.removeChild(el)}
+  function load(el,tap){
+    if(tap&&!el._tap){el._tap=1;el.classList.add('bp-loading');var g=el.querySelector('.bp-go');if(g)g.textContent=el.getAttribute('data-wait');setTimeout(function(){show(el)},6000)}
+    if(el._f)return;
+    var f=document.createElement('iframe');f.className='bp-frame';f.src=el.getAttribute('data-src');f.title=el.getAttribute('data-title');f.setAttribute('allow','geolocation');
+    f.style.cssText='position:absolute;left:-9999px;top:0;visibility:hidden';
+    f.addEventListener('load',function(){setTimeout(function(){show(el)},el._tap?0:600)});
+    el.parentNode.insertBefore(f,el.nextSibling);el._f=f;
+  }
+  cards.forEach(function(el){el.addEventListener('click',function(){load(el,1)})});
+  var c=navigator.connection;if(c&&c.saveData)return;
+  function start(){
+    if(!('IntersectionObserver' in window)){cards.forEach(function(el){load(el)});return}
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){io.unobserve(e.target);load(e.target)}})},{rootMargin:'0px 0px 900px 0px'});
+    cards.forEach(function(el){io.observe(el)});
+  }
+  if(document.readyState==='complete')setTimeout(start,200);else window.addEventListener('load',function(){setTimeout(start,200)});
 })();
 </script>
 </body>
