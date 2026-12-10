@@ -1,4 +1,4 @@
-"""Builds the Tulum events page (tulum-events.html) from _events/tulum-season.json.
+"""Builds the Tulum festival season page (tulum-festival-season.html) from _events/tulum-season.json.
 
 Update the JSON (add, remove or change events, bump "updated"), then run from the
 repo root:  python3 tools/events/build.py
@@ -14,8 +14,8 @@ spec.loader.exec_module(blog)
 esc, jd, SITE = blog.esc, blog.jd, blog.SITE
 
 DATA = '_events/tulum-season.json'
-OUT = 'tulum-events.html'
-URL = SITE + '/tulum-events'
+OUT = 'tulum-festival-season.html'
+URL = SITE + '/tulum-festival-season'
 WA_RL = '529841814911'
 HERO_IMG = 'ondemand-experience.jpg'
 HERO_ALT = 'Friends laughing in the back of a Ride Luxe van at night'
@@ -190,8 +190,8 @@ def main():
     </div>''' % (esc(dz['tickets']), esc(ride_link(dz)))
 
     faq = [
-        ("What's happening in Tulum this season?",
-         "The busiest stretch runs from Christmas to mid-January: beach club and jungle parties almost every night, more than ten New Year's Eve parties, Zamna's tenth season from December 31 to January 10, Day Zero on January 9, and 7 Realms, ¿PorQuéNo? and Solomun at Tehmplo in the first week of January. The calendar on this page lists every ticketed party, by date."),
+        ("What's on during Tulum festival season?",
+         "Festival season peaks from Christmas to mid-January: beach club and jungle parties almost every night, more than ten New Year's Eve parties, Zamna's tenth season from December 31 to January 10, Day Zero on January 9, and 7 Realms, ¿PorQuéNo? and Solomun at Tehmplo in the first week of January. The calendar on this page lists every ticketed party, by date."),
         ('When is Zamna Tulum 2027?',
          'Six nights: Renaissance on New Year\'s Eve, then January 2 (Amnesia 50 Years), January 4 (Anyma presents ÆDEN), January 6 (Black Coffee), January 8 (Adriatique presents X) and January 10 (Adam Port).'),
         ('Where is Zamna this year?',
@@ -216,12 +216,12 @@ def main():
   <div class="hero-bg"><img fetchpriority="high" src="/images/%(img)s" alt="%(alt)s"></div>
   <div class="hero-veil"></div>
   <div class="hero-veil2"></div>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; Tulum events</nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; Tulum festival season</nav>
   <div class="hero-grid">
     <div class="hero-content">
-      <span class="eyebrow">Tulum season &middot; %(season)s</span>
-      <h1 class="serif"><span class="ln"><i>Tulum events</i></span> <span class="ln"><i><em>and parties</em></i></span></h1>
-      <p class="sub">Every ticketed party of the season in one calendar, updated every week. Tickets, VIP tables and a private driver who takes you there and back.</p>
+      <span class="eyebrow">Party calendar &middot; %(season)s</span>
+      <h1 class="serif"><span class="ln"><i>Tulum</i></span> <span class="ln"><i><em>festival season</em></i></span></h1>
+      <p class="sub">Every festival night and ticketed party of the season in one calendar, updated every week. Tickets, VIP tables and a private driver who takes you there and back.</p>
       <div class="byline"><span>Updated <b>%(upd)s</b></span><span><b>%(n)d</b> parties listed</span></div>
       <div class="ev-jump"><a href="#calendar">Calendar</a><a href="#nye">New Year's Eve</a><a href="#zamna">Zamna</a><a href="#day-zero">Day Zero</a><a href="#vip">VIP tables</a><a href="#getting-there">Getting there</a></div>
     </div>
@@ -284,7 +284,7 @@ def main():
 
 <section class="ev-sec">
   <div class="wrap faq">
-    <h2 class="serif">Questions about the Tulum season</h2>
+    <h2 class="serif">Tulum festival season: questions</h2>
     %(faq)s
   </div>
 </section>
@@ -302,15 +302,15 @@ def main():
         groups=''.join('<a class="btn btn-ghost" href="%s" target="_blank" rel="noopener">%s</a>' % (esc(g['url']), esc(g['label'])) for g in data['groups']),
         rlwa=esc(wa(WA_RL, 'Hi Ride Luxe! I need a ride in Tulum on ____ to ____. Pickup at: ')), faq=faq_html, guides=guides_html)
 
-    title = 'Tulum Events and Parties: Season Calendar and Tickets | Ride Luxe'
-    meta = ('Every Tulum party this season in one calendar: NYE, Zamna, Day Zero, beach clubs and jungle parties. '
+    title = 'Tulum Festival Season: Party Calendar and Tickets | Ride Luxe'
+    meta = ('Tulum festival season in one calendar: NYE, Zamna, Day Zero, beach clubs and jungle parties. '
             'Tickets, VIP tables and a private driver there and back.')
     ld = [
         {'@context': 'https://schema.org', '@type': 'WebPage', 'name': title.split(' | ')[0], 'description': meta, 'url': URL,
          'dateModified': data['updated'], 'inLanguage': 'en', 'publisher': {'@type': 'Organization', 'name': 'Ride Luxe', 'url': SITE}},
         {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
             {'@type': 'ListItem', 'position': 1, 'name': 'Ride Luxe', 'item': SITE + '/'},
-            {'@type': 'ListItem', 'position': 2, 'name': 'Tulum events', 'item': URL}]},
+            {'@type': 'ListItem', 'position': 2, 'name': 'Tulum festival season', 'item': URL}]},
         {'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [
             {'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in faq]},
     ]
