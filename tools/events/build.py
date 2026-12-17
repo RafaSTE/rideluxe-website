@@ -21,6 +21,7 @@ DATA = '_events/tulum-season.json'
 OUT = 'tulum-festival-season.html'
 URL = SITE + '/tulum-festival-season'
 WA_RL = '529841814911'
+ASHLEY = '14022123205'
 HERO_IMG = 'events/cover-collage.jpg'
 HERO_ALT = 'Collage of official flyers for Tulum festival season 2027 parties'
 FLYERS = 'images/events'
@@ -91,6 +92,11 @@ def ride_link(e):
     return wa(WA_RL, "Hi Ride Luxe! I need a ride to %s at %s on %s. Pickup at: " % (e['name'], where, long_date(e['date'])))
 
 
+def table_link(e):
+    where = ' at %s' % e['venue'] if e['venue'] else ''
+    return wa(ASHLEY, 'Hi Ashley! I want to book a table for %s%s on %s.' % (e['name'], where, long_date(e['date'])))
+
+
 def tix(e, cls='tix'):
     if e.get('info_only'):
         return '<a class="%s info" href="%s" target="_blank" rel="nofollow noopener">Details</a>' % (cls, esc(e['tickets']))
@@ -103,9 +109,31 @@ def event_li(e):
         tags.append('NYE')
     tags.append('Zamna' if e.get('zamna') else TYPE.get(e['type'], 'Party'))
     return ('<li class="ev" data-d="%s" data-t="%s"%s%s>' + flyer(e) + '<div class="ev-m"><h4>%s</h4><p class="vn">%s %s</p></div>'
-            '<div class="bt">%s<a class="ride" href="%s" target="_blank" rel="noopener">Ride</a></div></li>') % (
+            '<div class="bt">%s<a class="tbl" href="%s" target="_blank" rel="noopener">Table</a><a class="ride" href="%s" target="_blank" rel="noopener">Ride</a></div></li>') % (
         e['date'], e['type'], ' data-nye="1"' if e.get('nye') else '', ' data-z="1"' if e.get('zamna') else '',
-        esc(e['name']), esc(venue_label(e)), ''.join('<span class="tg">%s</span>' % esc(t) for t in tags), tix(e), esc(ride_link(e)))
+        esc(e['name']), esc(venue_label(e)), ''.join('<span class="tg">%s</span>' % esc(t) for t in tags), tix(e), esc(table_link(e)), esc(ride_link(e)))
+
+
+TYPE_CSS = """<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style id="fest-type">
+:root{--fd:'Big Shoulders Display',Impact,'Arial Narrow',sans-serif;--ft:'Schibsted Grotesk',system-ui,sans-serif}
+.post-hero .hero-content,.ev-sec,.other{font-family:var(--ft)}
+.post-hero .sub,.post-hero .byline,.post-hero .eyebrow,.post-hero .crumbs,.ev-jump a,.ev-sec p,.ev-sec li,.ev-sec .bf,.ev-sec .btn,.bt a,.zl a,.zl b,.tips p,.faq summary,.faq p,.other li a,.other li span,.tg,.vn,.day h3,.zh,.fcard .k,.bookbox .k,.ev-note,.ph{font-family:var(--ft)!important}
+.post-hero h1.serif{font-family:var(--fd)!important;font-weight:800!important;text-transform:uppercase!important;letter-spacing:.5px!important;line-height:.9!important;font-size:clamp(60px,9vw,132px)!important}
+.post-hero h1 i,.post-hero h1 em{font-style:normal!important}
+.post-hero h1 em{color:var(--mint)}
+.ev-sec h2.serif,.other h2.serif{font-family:var(--fd)!important;font-weight:800!important;text-transform:uppercase!important;letter-spacing:.4px!important;line-height:.95!important;font-size:clamp(38px,4.6vw,60px)!important}
+.fcard h2.serif{font-size:clamp(34px,3.6vw,46px)!important}
+.ev h4,.tips h3,.bookbox .bb-h{font-family:var(--fd)!important;font-weight:700!important;text-transform:uppercase!important;letter-spacing:.5px;line-height:1!important}
+.ev h4{font-size:28px}
+.tips h3{font-size:28px}
+.bookbox .bb-h{font-size:34px!important}
+.ph b{font-family:var(--fd)!important;font-weight:800}
+.zl span{font-weight:600;font-size:15.5px}
+.faq summary{font-weight:600!important}
+.ev-sec .lead2,.ev-sec p{letter-spacing:0}
+@media(max-width:760px){.ev h4{font-size:25px}.post-hero h1.serif{font-size:clamp(54px,16vw,80px)!important}}
+</style>"""
 
 
 CSS = '''<style id="events-css">
@@ -130,7 +158,8 @@ CSS = '''<style id="events-css">
 .ph b{font-family:'Cormorant Garamond',serif;font-size:40px;line-height:1;color:#fff;font-weight:500;letter-spacing:0}
 .zf{width:48px;height:48px;object-fit:cover;display:block}
 .zh{font:500 12.5px 'Jost',sans-serif;letter-spacing:1.3px;text-transform:uppercase;color:var(--mint);margin:22px 0 4px}
-.bt a.info,.zl a.info{background:transparent;border:1px solid var(--mint);color:var(--mint)}
+.bt .tbl{border:1px solid var(--mint);color:var(--mint)}
+.bt .tbl:hover{background:rgba(159,225,203,.12)}
 .zf.ph b{font-size:20px}
 .ev h4{font-family:'Cormorant Garamond',serif;font-size:23px;line-height:1.15;color:#fff;font-weight:500}
 .ev .vn{font-size:14.5px;line-height:1.45;color:rgba(255,255,255,.8);margin-top:4px}
@@ -170,7 +199,7 @@ CSS = '''<style id="events-css">
   .ph b{font-size:30px}
   .ev h4{font-size:21px}
   .bt{gap:8px}
-  .bt a{min-height:38px;padding:0 14px;font-size:11.5px;flex:1}
+  .bt a{min-height:38px;padding:0 6px;font-size:11px;letter-spacing:.8px;flex:1}
   .ev-jump{gap:6px;justify-content:center}
   .ev-jump a{font-size:11px;padding:7px 9px;letter-spacing:1px}
   .feat{grid-template-columns:1fr}
@@ -292,7 +321,7 @@ def main():
 <section class="ev-sec" id="calendar">
   <div class="wrap">
     <h2 class="serif">Tulum party calendar: December 2026 and January 2027</h2>
-    <p class="lead2">Tap <b>Tickets</b> to buy on the official ticket page, or <b>Ride</b> to send us the party on WhatsApp and get a price for your ride there and back.</p>
+    <p class="lead2">Tap <b>Tickets</b> to buy on the official ticket page, <b>Table</b> to book a VIP table with Ashley on WhatsApp, or <b>Ride</b> to get a price for your ride there and back.</p>
     %(filters)s
     %(days)s
     <p class="ev-empty" hidden>No parties in this filter right now. New dates are added every week.</p>
@@ -378,7 +407,7 @@ def main():
         {'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [
             {'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in faq]},
     ]
-    jsonld = '\n'.join('<script type="application/ld+json">\n%s\n</script>' % jd(x) for x in ld) + '\n' + CSS
+    jsonld = '\n'.join('<script type="application/ld+json">\n%s\n</script>' % jd(x) for x in ld) + '\n' + CSS + '\n' + TYPE_CSS
     hm = blog.head_meta(title, meta, URL, SITE + '/images/' + HERO_IMG, 'en', 'website')
     blog.write(OUT, blog.page('en', c, hm, jsonld, body, JS))
     print(OUT, len(evs), 'events,', len(nye), 'NYE,', len(zam), 'Zamna; meta', len(meta), 'chars; title', len(title))
