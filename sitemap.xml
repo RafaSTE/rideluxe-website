@@ -456,4 +456,38 @@
       <image:title>Barco cruzando el mar azul</image:title>
     </image:image>
   </url>
+  <url>
+    <loc>https://rideluxe.mx/tulum-festival-season</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://rideluxe.mx/images/events/cover-collage.jpg</image:loc>
+      <image:title>Tulum festival season 2027 party flyers</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://rideluxe.mx/images/events/2026-12-31-renaissance.jpg</image:loc>
+      <image:title>Renaissance, Zamna Tulum Dec 31</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://rideluxe.mx/images/events/2027-01-02-amnesia-50-years-world-tour.jpg</image:loc>
+      <image:title>Amnesia 50 Years World Tour, Zamna Tulum Jan 2</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://rideluxe.mx/images/events/2027-01-04-anyma-presents-den-tulum.jpg</image:loc>
+      <image:title>Anyma presents ÆDEN Tulum, Zamna Tulum Jan 4</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://rideluxe.mx/images/events/2027-01-06-black-coffee.jpg</image:loc>
+      <image:title>Black Coffee, Zamna Tulum Jan 6</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://rideluxe.mx/images/events/2027-01-08-adriatique-presents-x-tulum.jpg</image:loc>
+      <image:title>Adriatique presents X Tulum, Zamna Tulum Jan 8</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://rideluxe.mx/images/events/2027-01-10-adam-port.jpg</image:loc>
+      <image:title>Adam Port, Zamna Tulum Jan 10</image:title>
+    </image:image>
+  </url>
 </urlset>

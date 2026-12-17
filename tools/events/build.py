@@ -232,6 +232,21 @@ JS = '''<script id="events-js">
 </script>'''
 
 
+def update_sitemap(updated, zam):
+    """Adds or refreshes this page's <url> in sitemap.xml, with the cover and the Zamna flyers as images."""
+    sm = blog.read('sitemap.xml')
+    sm = re.sub(r'\n  <url>\n    <loc>%s</loc>.*?</url>' % re.escape(URL), '', sm, flags=re.S)
+    imgs = [(SITE + '/images/' + HERO_IMG, 'Tulum festival season 2027 party flyers')]
+    for e in zam:
+        f = '%s/%s.jpg' % (FLYERS, slug(e))
+        if os.path.exists(os.path.join(ROOT, f)):
+            imgs.append((SITE + '/' + f, '%s, Zamna Tulum %s' % (e['name'], short_date(e['date']))))
+    img_xml = ''.join('\n    <image:image>\n      <image:loc>%s</image:loc>\n      <image:title>%s</image:title>\n    </image:image>' % (u, esc(t)) for u, t in imgs)
+    entry = '  <url>\n    <loc>%s</loc>\n    <lastmod>%s</lastmod>\n    <changefreq>daily</changefreq>\n    <priority>0.8</priority>%s\n  </url>' % (URL, updated, img_xml)
+    sm = sm.replace('</urlset>', entry + '\n</urlset>')
+    blog.write('sitemap.xml', sm)
+
+
 def main():
     data = json.load(open(os.path.join(ROOT, DATA), encoding='utf8'))
     today = datetime.date.today().isoformat()
@@ -249,6 +264,7 @@ def main():
     c = blog.chrome('en')
     nav = c['nav'].replace(' aria-current="page"', '')
     nav = nav.replace('<a href="/es/blog" lang="es">', '<a href="/es" lang="es">')
+    nav = nav.replace('class="nav-season"', 'class="nav-season" aria-current="page"')
     c = dict(c, nav=nav)
 
     days_html = []
@@ -410,6 +426,7 @@ def main():
     jsonld = '\n'.join('<script type="application/ld+json">\n%s\n</script>' % jd(x) for x in ld) + '\n' + CSS + '\n' + TYPE_CSS
     hm = blog.head_meta(title, meta, URL, SITE + '/images/' + HERO_IMG, 'en', 'website')
     blog.write(OUT, blog.page('en', c, hm, jsonld, body, JS))
+    update_sitemap(data['updated'], zam)
     print(OUT, len(evs), 'events,', len(nye), 'NYE,', len(zam), 'Zamna; meta', len(meta), 'chars; title', len(title))
 
 

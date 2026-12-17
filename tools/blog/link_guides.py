@@ -25,6 +25,12 @@ GROUPS = {
     'ibz': (['ibiza-airport-transfers.html', 'es/traslados-aeropuerto-ibiza.html'],
             ['ibiza-airport-to-san-antonio-playa-den-bossa', 'ibiza-clubs-how-to-get-there', 'ibiza-a-formentera']),
 }
+# Non-blog pages to feature first in a group's guides block
+FEATURE = {
+    'en': ('/tulum-festival-season', '', 'Festival season', 'Tulum Festival Season 2027: every party, flyer and ticket in one calendar'),
+    'es': ('/tulum-festival-season', ' hreflang="en"', 'Temporada de festivales', 'Tulum Festival Season 2027: todas las fiestas, flyers y boletos (en inglés)'),
+}
+FEATURED_GROUPS = ('cun', 'tqo')
 TXT = {
     'en': dict(eyebrow='Travel guides', h2='Plan your <em>trip</em>', all='All travel guides', other=' (in Spanish)', blog='/blog'),
     'es': dict(eyebrow='Guías de viaje', h2='Planea tu <em>viaje</em>', all='Todas las guías', other=' (en inglés)', blog='/es/blog'),
@@ -64,6 +70,9 @@ def main():
                     ('/blog/' if p['lang'] == 'en' else '/es/blog/') + p['slug'],
                     '' if p['lang'] == lang else ' hreflang="%s"' % p['lang'],
                     html.escape(p['category']), html.escape(p['h1']), '' if p['lang'] == lang else x['other']) for p in items)
+                if dest in FEATURED_GROUPS:
+                    fh, fhl, fk, ft = FEATURE[lang]
+                    lis = '<li><a href="%s"%s><span>%s</span>%s</a></li>' % (fh, fhl, html.escape(fk), html.escape(ft)) + lis
                 sec = ('<section class="guides" id="guides"><div class="wrap"><span class="g-eyebrow">%s</span><h2>%s</h2>'
                        '<ul>%s</ul><a class="g-all" href="%s">%s &rarr;</a></div></section>\n') % (x['eyebrow'], x['h2'], lis, x['blog'], x['all'])
                 t = t.replace('\n\n<footer>', '\n\n' + sec + '\n<footer>', 1)

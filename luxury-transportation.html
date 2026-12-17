@@ -796,6 +796,17 @@ footer ul a{color:rgba(255,255,255,.85)!important}
   .eyebrow-s,.ap-code,.tier,.tier-name,.swipe-hint,.spot .dt,.know .k,.factbox .k,footer h4,.lbl{font-size:12.5px!important}
 }
 </style>
+<style id="bp-lazy-css">
+.bp-lazy{display:grid;gap:10px;align-content:start;overflow:hidden;padding:18px 16px;background:#fff;border-radius:2px;color:#00272B;cursor:pointer;text-align:left;border:0;width:100%;font:inherit}
+.bp-lazy .bp-h{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:600;line-height:1.1;color:#00272B}
+.bp-lazy .bp-sub{font-size:14.5px;line-height:1.45;color:#3d5558}
+.bp-lazy .bp-f{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.bp-lazy .bp-f span{display:block;border:1px solid #d6e2e0;border-radius:6px;padding:10px 11px;font-size:14px;color:#5b7174;background:#f7faf9}
+.bp-lazy .bp-go{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border-radius:2px;background:#00272B;color:#fff;font-size:14px;letter-spacing:1.2px;text-transform:uppercase;font-weight:500}
+.bp-lazy:hover .bp-go,.bp-lazy:focus-visible .bp-go{background:#046567}
+.bp-lazy:focus-visible{outline:3px solid #9FE1CB;outline-offset:3px}
+.bp-lazy.bp-loading .bp-go{background:#046567}
+</style>
 <style id="nav-dd">
 nav .dd{position:relative;display:flex;align-items:center}
 nav .dd-btn{background:none;border:0;padding:0;margin:0;cursor:pointer;font-family:inherit;color:#fff;text-transform:uppercase;display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
@@ -804,6 +815,7 @@ nav .dd.open .dd-btn:after{transform:translateY(1px) rotate(-135deg)}
 nav .dd-btn:focus-visible,nav .dd-menu a:focus-visible{outline:2px solid var(--mint,#9FE1CB);outline-offset:4px}
 nav .dd-menu{display:none}
 nav .dd-menu a:after{display:none!important}
+nav .links a.nav-season{color:var(--mint,#9FE1CB)!important}
 @media(min-width:981px){
   nav .dd-btn{font-size:11.5px;letter-spacing:.9px;font-weight:500}
   nav .dd-menu{position:absolute;top:calc(100% + 18px);left:-22px;min-width:250px;background:rgba(0,39,43,.97);backdrop-filter:blur(14px);border:1px solid rgba(159,225,203,.28);padding:10px 0;box-shadow:0 18px 40px rgba(0,0,0,.35);z-index:5}
@@ -824,17 +836,6 @@ nav .dd-menu a:after{display:none!important}
   nav .dd-menu a{font-size:14px!important;letter-spacing:1.6px!important;color:#9FE1CB!important}
 }
 </style>
-<style id="bp-lazy-css">
-.bp-lazy{display:grid;gap:10px;align-content:start;overflow:hidden;padding:18px 16px;background:#fff;border-radius:2px;color:#00272B;cursor:pointer;text-align:left;border:0;width:100%;font:inherit}
-.bp-lazy .bp-h{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:600;line-height:1.1;color:#00272B}
-.bp-lazy .bp-sub{font-size:14.5px;line-height:1.45;color:#3d5558}
-.bp-lazy .bp-f{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.bp-lazy .bp-f span{display:block;border:1px solid #d6e2e0;border-radius:6px;padding:10px 11px;font-size:14px;color:#5b7174;background:#f7faf9}
-.bp-lazy .bp-go{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border-radius:2px;background:#00272B;color:#fff;font-size:14px;letter-spacing:1.2px;text-transform:uppercase;font-weight:500}
-.bp-lazy:hover .bp-go,.bp-lazy:focus-visible .bp-go{background:#046567}
-.bp-lazy:focus-visible{outline:3px solid #9FE1CB;outline-offset:3px}
-.bp-lazy.bp-loading .bp-go{background:#046567}
-</style>
 </head>
 <body>
 <div class="shell">
@@ -854,6 +855,7 @@ nav .dd-menu a:after{display:none!important}
         <a href="/ibiza-airport-transfers">Ibiza Airport</a>
       </div>
     </div>
+    <a href="/tulum-festival-season" class="nav-season">Festival Season</a>
     <a href="/fleet">Fleet</a>
     <a href="/rates">Rates</a>
     <a href="/app">App</a>
@@ -1101,16 +1103,6 @@ var es=document.documentElement.lang==='es',b=document.createElement('button');b
 b.textContent=es?'Leer más':'Read more';b.setAttribute('aria-expanded','false');
 b.addEventListener('click',function(){p.classList.remove('is-collapsed');w.style.maxHeight='';b.remove()});w.insertAdjacentElement('afterend',b);})();
 </script>
-<script id="nav-dd-js">
-(function(){
-  function close(d){d.classList.remove('open');var b=d.querySelector('.dd-btn');if(b)b.setAttribute('aria-expanded','false')}
-  document.querySelectorAll('nav .dd-btn').forEach(function(b){
-    b.addEventListener('click',function(e){e.stopPropagation();var d=b.parentNode,o=!d.classList.contains('open');d.classList.toggle('open',o);b.setAttribute('aria-expanded',o?'true':'false')});
-  });
-  document.addEventListener('click',function(e){document.querySelectorAll('nav .dd.open').forEach(function(d){if(!d.contains(e.target))close(d)})});
-  document.addEventListener('keydown',function(e){if(e.key==='Escape')document.querySelectorAll('nav .dd.open').forEach(function(d){close(d);d.querySelector('.dd-btn').focus()})});
-})();
-</script>
 <script id="bp-lazy-js">
 (function(){
   var cards=[].slice.call(document.querySelectorAll('.bp-lazy'));if(!cards.length)return;
@@ -1131,6 +1123,16 @@ b.addEventListener('click',function(){p.classList.remove('is-collapsed');w.style
     cards.forEach(function(el){io.observe(el)});
   }
   if(document.readyState==='complete')setTimeout(start,200);else window.addEventListener('load',function(){setTimeout(start,200)});
+})();
+</script>
+<script id="nav-dd-js">
+(function(){
+  function close(d){d.classList.remove('open');var b=d.querySelector('.dd-btn');if(b)b.setAttribute('aria-expanded','false')}
+  document.querySelectorAll('nav .dd-btn').forEach(function(b){
+    b.addEventListener('click',function(e){e.stopPropagation();var d=b.parentNode,o=!d.classList.contains('open');d.classList.toggle('open',o);b.setAttribute('aria-expanded',o?'true':'false')});
+  });
+  document.addEventListener('click',function(e){document.querySelectorAll('nav .dd.open').forEach(function(d){if(!d.contains(e.target))close(d)})});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')document.querySelectorAll('nav .dd.open').forEach(function(d){close(d);d.querySelector('.dd-btn').focus()})});
 })();
 </script>
 </body>
