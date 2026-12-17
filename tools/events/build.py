@@ -22,7 +22,7 @@ OUT = 'tulum-festival-season.html'
 URL = SITE + '/tulum-festival-season'
 WA_RL = '529841814911'
 HERO_IMG = 'events/cover-collage.jpg'
-HERO_ALT = 'Official flyers of Tulum festival season parties'
+HERO_ALT = 'Collage of official flyers for Tulum festival season 2027 parties'
 FLYERS = 'images/events'
 
 TYPE = {'beach': 'Beach club', 'jungle': 'Jungle', 'cenote': 'Cenote', 'club': 'Nightclub', 'festival': 'Festival'}
@@ -59,7 +59,7 @@ def flyer(e, size=120, cls='fl'):
     f = '%s/%s.jpg' % (FLYERS, slug(e))
     if os.path.exists(os.path.join(ROOT, f)):
         return '<img class="%s" src="/%s" alt="%s" width="%d" height="%d" loading="lazy" decoding="async">' % (
-            cls, f, esc('%s flyer' % e['name']), size, size)
+            cls, f, esc('%s%s, Tulum, %s %d flyer' % (e['name'], ' at ' + e['venue'] if e['venue'] else '', MONTHS[d(e['date']).month - 1], d(e['date']).day)), size, size)
     x = d(e['date'])
     return '<span class="%s ph" aria-hidden="true"><b>%d</b>%s</span>' % (cls, x.day, MONTHS[x.month - 1][:3])
 
@@ -79,7 +79,11 @@ def make_flyers(folder):
 
 
 def venue_label(e):
-    return e['venue'] or 'Jungle venue near Tulum, location sent to ticket holders'
+    v = e['venue'] or 'Jungle venue near Tulum, location sent to ticket holders'
+    if e.get('end'):
+        a, b = d(e['date']), d(e['end'])
+        v += ' \u00b7 %s %d and %d' % (MONTHS[a.month - 1], a.day, b.day)
+    return v
 
 
 def ride_link(e):
@@ -88,6 +92,8 @@ def ride_link(e):
 
 
 def tix(e, cls='tix'):
+    if e.get('info_only'):
+        return '<a class="%s info" href="%s" target="_blank" rel="nofollow noopener">Details</a>' % (cls, esc(e['tickets']))
     return '<a class="%s" href="%s" target="_blank" rel="sponsored noopener">Tickets</a>' % (cls, esc(e['tickets']))
 
 
@@ -123,6 +129,8 @@ CSS = '''<style id="events-css">
 .ph{display:flex;flex-direction:column;align-items:center;justify-content:center;font:500 13px 'Jost',sans-serif;letter-spacing:1.4px;text-transform:uppercase;color:var(--mint);background:linear-gradient(135deg,#046567,#00272B)}
 .ph b{font-family:'Cormorant Garamond',serif;font-size:40px;line-height:1;color:#fff;font-weight:500;letter-spacing:0}
 .zf{width:48px;height:48px;object-fit:cover;display:block}
+.zh{font:500 12.5px 'Jost',sans-serif;letter-spacing:1.3px;text-transform:uppercase;color:var(--mint);margin:22px 0 4px}
+.bt a.info,.zl a.info{background:transparent;border:1px solid var(--mint);color:var(--mint)}
 .zf.ph b{font-size:20px}
 .ev h4{font-family:'Cormorant Garamond',serif;font-size:23px;line-height:1.15;color:#fff;font-weight:500}
 .ev .vn{font-size:14.5px;line-height:1.45;color:rgba(255,255,255,.8);margin-top:4px}
@@ -197,11 +205,16 @@ JS = '''<script id="events-js">
 
 def main():
     data = json.load(open(os.path.join(ROOT, DATA), encoding='utf8'))
-    evs = sorted(data['events'], key=lambda e: e['date'])
+    today = datetime.date.today().isoformat()
+    evs = sorted([e for e in data['events'] if (e.get('end') or e['date']) >= today], key=lambda e: e['date'])
+    first, last = d(evs[0]['date']), d(max(e.get('end') or e['date'] for e in evs))
+    season = '%s %d, %d to %s %d, %d' % (MONTHS[first.month - 1][:3], first.day, first.year, MONTHS[last.month - 1][:3], last.day, last.year)
+    venues = len({e['venue'] for e in evs if e['venue']})
     upd = d(data['updated'])
     upd_txt = '%s %d, %d' % (MONTHS[upd.month - 1], upd.day, upd.year)
     nye = [e for e in evs if e.get('nye')]
-    zam = [e for e in evs if e.get('zamna')]
+    zam = [e for e in evs if e.get('zamna_main')]
+    zbeach = [e for e in evs if e.get('zamna') and not e.get('zamna_main')]
     dz = next((e for e in evs if e['name'].startswith('Day Zero')), None)
     vip = data['vip']
     c = blog.chrome('en')
@@ -219,22 +232,29 @@ def main():
         for k, v in FILTERS)
 
     zam_li = ''.join('<li>%s<b>%s</b><span>%s</span>%s</li>' % (flyer(e, 48, 'zf'), short_date(e['date']), esc(e['name']), tix(e)) for e in zam)
+    zb_li = ''.join('<li>%s<b>%s</b><span>%s</span>%s</li>' % (flyer(e, 48, 'zf'), short_date(e['date']), esc(re.sub(r'\s*x Zamna (on|at) the Beach', '', e['name'])), tix(e)) for e in zbeach)
     zam_ride = wa(WA_RL, 'Hi Ride Luxe! I need a round trip to Zamna (UX Arena) on ____. Pickup at: ')
     dz_html = ''
     if dz:
         dz_html = '''<div class="fcard" id="day-zero">
       <span class="k">Saturday, January 9</span>
-      <h2 class="serif">Day Zero Tulum</h2>
+      <h2 class="serif">Day Zero Tulum 2027</h2>
       <p>Damian Lazarus brings Day Zero back to the jungle for one night, from sunset to his closing set at sunrise. The exact venue is shared with ticket holders before the event. Tickets are sold through Ingresse, the official partner.</p>
       <p>Send us the pin as soon as you get it and we plan your drop-off and the ride back.</p>
       <div class="fbtns"><a class="btn btn-solid" href="%s" target="_blank" rel="sponsored noopener">Day Zero tickets</a><a class="btn btn-ghost" href="%s" target="_blank" rel="noopener">Ride to Day Zero</a></div>
     </div>''' % (esc(dz['tickets']), esc(ride_link(dz)))
 
     faq = [
-        ("What's on during Tulum festival season?",
-         "Festival season peaks from Christmas to mid-January: beach club and jungle parties almost every night, more than ten New Year's Eve parties, Zamna's tenth season from December 31 to January 10, Day Zero on January 9, and 7 Realms, ¿PorQuéNo? and Solomun at Tehmplo in the first week of January. The calendar on this page lists every ticketed party, by date."),
+        ("What's on during Tulum festival season 2027?",
+         "%d parties at %d venues between %s: beach club and jungle parties almost every night, %d New Year's Eve parties, Zamna's tenth season from December 31 to January 10, Zamna on the Beach at Odea, Day Zero on January 9, Solomun at Tehmplo on January 7 and Giegling at Nômade on January 11. The calendar on this page lists every one by date, with its official flyer and ticket link." % (len(evs), venues, season.replace(' to ', ' and '), len(nye))),
+        ('What are the biggest parties in Tulum in January 2027?',
+         'The six Zamna nights (Amnesia 50 Years, Anyma presents ÆDEN, Black Coffee, Adriatique presents X and Adam Port\'s closing night, after Renaissance on New Year\'s Eve), Day Zero on January 9, Solomun at Tehmplo, Monolink and Marco Carola at Bagatelle, and Jimi Jules & Âme at KŌOKAY.'),
         ('When is Zamna Tulum 2027?',
          'Six nights: Renaissance on New Year\'s Eve, then January 2 (Amnesia 50 Years), January 4 (Anyma presents ÆDEN), January 6 (Black Coffee), January 8 (Adriatique presents X) and January 10 (Adam Port).'),
+        ('What is Zamna on the Beach?',
+         'A series of Zamna beach parties at Odea Beach, separate from the main nights: %s.' % ', '.join('%s (%s)' % (re.sub(r'\s*x Zamna (on|at) the Beach', '', e['name']), short_date(e['date'])) for e in zbeach)),
+        ('Is there transportation to Zamna?',
+         'Zamna\'s main nights are at UX Arena on Highway 307, north of Tulum, so plan the ride before you go. We do private round trips: we drop you off and pick you up at the time you choose, at one fixed price for the whole vehicle. Send us your hotel and the night on WhatsApp.'),
         ('Where is Zamna this year?',
          'The main nights move to UX Arena, on Highway 307 near Chemuyil, north of Tulum. Use the map pin on your ticket rather than directions to the old jungle site, and agree a pickup time with your driver for the way back.'),
         ('When is Day Zero Tulum 2027?',
@@ -260,9 +280,9 @@ def main():
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; Tulum festival season</nav>
   <div class="hero-grid">
     <div class="hero-content">
-      <span class="eyebrow">Party calendar &middot; %(season)s</span>
-      <h1 class="serif"><span class="ln"><i>Tulum</i></span> <span class="ln"><i><em>festival season</em></i></span></h1>
-      <p class="sub">Every festival night and ticketed party of the season in one calendar, updated every week. Tickets, VIP tables and a private driver who takes you there and back.</p>
+      <span class="eyebrow">Party calendar &middot; %(season_short)s</span>
+      <h1 class="serif"><span class="ln"><i>Tulum</i></span> <span class="ln"><i><em>festival season 2027</em></i></span></h1>
+      <p class="sub">Every ticketed party of the season in one calendar: Zamna, New Year's Eve, Day Zero, beach clubs and jungle parties, with official flyers. Tickets, VIP tables and a private driver there and back.</p>
       <div class="byline"><span>Updated <b>%(upd)s</b></span><span><b>%(n)d</b> parties listed</span></div>
       <div class="ev-jump"><a href="#calendar">Calendar</a><a href="#nye">New Year's Eve</a><a href="#zamna">Zamna</a><a href="#day-zero">Day Zero</a><a href="#vip">VIP tables</a><a href="#getting-there">Getting there</a></div>
     </div>
@@ -271,7 +291,7 @@ def main():
 
 <section class="ev-sec" id="calendar">
   <div class="wrap">
-    <h2 class="serif">Party calendar</h2>
+    <h2 class="serif">Tulum party calendar: December 2026 and January 2027</h2>
     <p class="lead2">Tap <b>Tickets</b> to buy on the official ticket page, or <b>Ride</b> to send us the party on WhatsApp and get a price for your ride there and back.</p>
     %(filters)s
     %(days)s
@@ -282,7 +302,7 @@ def main():
 
 <section class="ev-sec" id="nye">
   <div class="wrap">
-    <h2 class="serif">New Year's Eve in Tulum: %(nnye)d parties</h2>
+    <h2 class="serif">Tulum New Year's Eve 2026: %(nnye)d parties for NYE 2027</h2>
     <p class="lead2">From dinner and dancing on the beach to a cenote party at Vesica and Zamna's opening night with Renaissance. It is the busiest night of the season, so book your ride before the 31st and agree a pickup time for the way back.</p>
     <div class="fbtns"><a class="btn btn-solid" href="#calendar" data-show="nye">See the NYE parties</a><a class="btn btn-ghost" href="%(nyeride)s" target="_blank" rel="noopener">Book a NYE ride</a></div>
   </div>
@@ -292,9 +312,12 @@ def main():
   <div class="wrap feat">
     <div class="fcard" id="zamna">
       <span class="k">December 31 to January 10</span>
-      <h2 class="serif">Zamna Tulum: ten years, six nights</h2>
+      <h2 class="serif">Zamna Tulum 2027: ten years, six nights</h2>
       <p>This season Zamna moves its main nights to UX Arena, on Highway 307 near Chemuyil, north of Tulum. Use the map pin on your ticket, not directions to the old jungle site.</p>
       <ul class="zl">%(zam)s</ul>
+      <h3 class="zh">Zamna on the Beach at Odea</h3>
+      <ul class="zl">%(zb)s</ul>
+      <h3 class="zh">Zamna transportation</h3>
       <p>We drop you off and pick you up at the time you choose, so you are not looking for a taxi on the highway when the night ends.</p>
       <div class="fbtns"><a class="btn btn-solid" href="%(zride)s" target="_blank" rel="noopener">Round trip to Zamna</a><a class="btn btn-ghost" href="%(book)s">Book online</a></div>
     </div>
@@ -311,7 +334,7 @@ def main():
 
 <section class="ev-sec" id="getting-there">
   <div class="wrap">
-    <h2 class="serif">Getting to the party and back</h2>
+    <h2 class="serif">Getting to Tulum parties and back: taxis, Uber and private drivers</h2>
     <p class="lead2">Tulum's party map is spread out: most beach clubs are on the beach road in the hotel zone, jungle venues such as Gitano Jungle, Tehmplo and Vesica are inland, and Zamna is north of town on Highway 307.</p>
     <div class="tips">
       <div><h3>Taxis</h3><p>They work without meters, so agree the fare before you get in. Uber arrived in October 2026, but there are few cars late at night. <a href="/blog/getting-around-tulum">How to get around Tulum</a></p></div>
@@ -325,7 +348,7 @@ def main():
 
 <section class="ev-sec">
   <div class="wrap faq">
-    <h2 class="serif">Tulum festival season: questions</h2>
+    <h2 class="serif">Tulum festival season 2027: FAQ</h2>
     %(faq)s
   </div>
 </section>
@@ -336,18 +359,18 @@ def main():
     <ul>%(guides)s</ul>
   </div>
 </section>''' % dict(
-        img=HERO_IMG, alt=esc(HERO_ALT), season=esc(data['season']), upd=upd_txt, n=len(evs), filters=filters,
+        img=HERO_IMG, alt=esc(HERO_ALT), season=esc(season), season_short='%s %d to %s %d' % (MONTHS[first.month - 1][:3], first.day, MONTHS[last.month - 1][:3], last.day), upd=upd_txt, n=len(evs), filters=filters, zb=zb_li,
         days='\n    '.join(days_html), nnye=len(nye), nyeride=esc(wa(WA_RL, "Hi Ride Luxe! I need a ride for New Year's Eve to ____. Pickup at: ")),
         zam=zam_li, zride=esc(zam_ride), book=blog.BOOK['en'], dz=dz_html, vipd=esc(vip['display']),
         vipwa=esc(wa(vip['whatsapp'], 'Hi Ashley! I found you on Ride Luxe. I would like a VIP table for ')),
         groups=''.join('<a class="btn btn-ghost" href="%s" target="_blank" rel="noopener">%s</a>' % (esc(g['url']), esc(g['label'])) for g in data['groups']),
         rlwa=esc(wa(WA_RL, 'Hi Ride Luxe! I need a ride in Tulum on ____ to ____. Pickup at: ')), faq=faq_html, guides=guides_html)
 
-    title = 'Tulum Festival Season: Party Calendar and Tickets | Ride Luxe'
-    meta = ('Tulum festival season in one calendar: NYE, Zamna, Day Zero, beach clubs and jungle parties. '
-            'Tickets, VIP tables and a private driver there and back.')
+    title = 'Tulum Festival Season 2027: Zamna, NYE and Party Calendar'
+    meta = ('All %d Tulum festival season parties, %s %d to %s %d: Zamna 2027, NYE, Day Zero and beach clubs. '
+            'Official flyers, tickets, VIP tables and rides.') % (len(evs), MONTHS[first.month - 1][:3], first.day, MONTHS[last.month - 1][:3], last.day)
     ld = [
-        {'@context': 'https://schema.org', '@type': 'WebPage', 'name': title.split(' | ')[0], 'description': meta, 'url': URL,
+        {'@context': 'https://schema.org', '@type': 'WebPage', 'name': title, 'description': meta, 'url': URL,
          'dateModified': data['updated'], 'inLanguage': 'en', 'publisher': {'@type': 'Organization', 'name': 'Ride Luxe', 'url': SITE}},
         {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
             {'@type': 'ListItem', 'position': 1, 'name': 'Ride Luxe', 'item': SITE + '/'},
