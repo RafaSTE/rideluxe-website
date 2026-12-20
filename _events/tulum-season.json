@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17",
+ "updated": "2026-12-20",
  "season": "Dec 18, 2026 to Jan 21, 2027",
  "source": "https://bio.site/tulumpartyamigos",
  "vip": {
@@ -338,6 +338,13 @@
    "tickets": "https://zamnafestival.com/events/zamnaamnesia50",
    "zamna": true,
    "zamna_main": true
+  },
+  {
+   "date": "2027-01-03",
+   "name": "Claptone",
+   "venue": "KŌOKAY Beach",
+   "type": "beach",
+   "tickets": "https://tf.link/8cjzacyp"
   },
   {
    "date": "2027-01-03",
